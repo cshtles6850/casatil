@@ -21,7 +21,10 @@ export function middleware(request: NextRequest) {
   // Enforce one canonical URL shape with an explicit HTTP 301.
   // Query parameters are preserved. Parameterized page URLs remain noindexed below.
   if (isGetOrHead && isPage && pathname !== '/' && pathname.endsWith('/')) {
-    const cleanUrl = request.nextUrl.clone();
+    // Use a plain URL, not request.nextUrl.clone(): a NextURL cloned from a path
+    // ending in "/" remembers that slash and adds it back when serialized, which
+    // made every "/path/" redirect to itself.
+    const cleanUrl = new URL(request.url);
     cleanUrl.pathname = pathname.replace(/\/+$/, '');
     return NextResponse.redirect(cleanUrl, 301);
   }
