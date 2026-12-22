@@ -63,7 +63,7 @@ export default function HomePage() {
         <span className="eyebrow">Kayseri ASR · Nevsehir NAV</span>
         <h1>Cappadocia Airport Shuttle</h1>
         <div className="hero-price-highlight"><span className="hero-price-label">{heroPricing.sharedLabel}</span><span className="hero-price-grid"><span className="hero-price-airport hero-price-nav">{heroPricing.navLine}</span><span className="hero-price-airport hero-price-asr">{heroPricing.asrLine}</span><span className="hero-price-unit">{heroPricing.unit}</span></span><span className="hero-private-note">{heroPricing.private}</span></div>
-        <p className="lead">Book a <strong>Cappadocia Airport Shuttle</strong> between Kayseri Airport (ASR), Nevsehir Airport (NAV) and hotels across Goreme, Urgup, Uchisar, Avanos, Ortahisar and Cavusin.</p>
+        <p className="lead"><strong>Cappadocia Airport Shuttle</strong> connects Kayseri Airport (ASR) and Nevsehir Airport (NAV) with hotels in Goreme, Urgup, Uchisar, Avanos, Ortahisar and Cavusin. Your driver meets you at the terminal exit with a name sign, follows your flight, and takes you to your hotel: about 75 km / 60–75 min from Kayseri to Goreme, 40 km / 35–45 min from Nevsehir.</p>
         <div className="hero-actions"><a className="btn btn-primary" href="#booking">Book airport shuttle</a><Link className="btn btn-secondary" href="/cappadocia-shared-shuttle-vs-private-transfer">Shuttle vs private</Link></div>
         <div className="trust-row"><span>ASR {formatEuro(shuttleOneWayPrice('kayseri'))} / person / way · NAV {formatEuro(shuttleOneWayPrice('nevsehir'))} / person / way</span><span>Airport meet & hotel transfer</span><span>Cash to driver</span></div>
       </div>
@@ -94,6 +94,15 @@ export default function HomePage() {
         <div className="card"><h3>Shared or private, your choice</h3><p>The shared shuttle vehicle depends on the day's passenger count; for a dedicated ride, choose a private Vito or Sprinter when booking.</p></div>
         <div className="card"><h3>WhatsApp confirmation</h3><p>Flight, meeting, pickup and reservation details are checked and confirmed for the specific booking.</p></div>
       </div>
+    </div></section>
+
+    <section className="section"><div className="container airport-comparison-tables">
+      <div className="section-head"><div className="kicker">Distances & times</div><h2>Cappadocia airport transfer distances and driving times</h2><p>Approximate road distance and typical driving time from each airport to the Cappadocia towns we serve. Nevsehir Airport (NAV) is closer by road to most towns; Kayseri Airport (ASR) often has more flight options.</p></div>
+      <div className="table-scroll"><table>
+        <thead><tr><th scope="col">Hotel town</th><th scope="col">From Kayseri Airport (ASR)</th><th scope="col">From Nevsehir Airport (NAV)</th></tr></thead>
+        <tbody>{townKeys.map((key) => <tr key={key}><th scope="row">{towns[key].name}</th><td>{towns[key].distanceKayseri} · {towns[key].timeKayseri}</td><td>{towns[key].distanceNevsehir} · {towns[key].timeNevsehir}</td></tr>)}</tbody>
+      </table></div>
+      <p className="small-copy">Shared shuttle {shuttleOneWayPrice('kayseri') === shuttleOneWayPrice('nevsehir') ? `${formatEuro(shuttleOneWayPrice('kayseri'))} per person one way from either airport` : `${formatEuro(shuttleOneWayPrice('kayseri'))} (ASR) or ${formatEuro(shuttleOneWayPrice('nevsehir'))} (NAV) per person one way`}, with hotel drop-off. Driving times depend on traffic, weather and the number of hotel stops on a shared run.</p>
     </div></section>
 
     <section className="section"><div className="container">

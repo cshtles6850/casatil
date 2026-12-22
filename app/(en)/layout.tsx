@@ -22,6 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     areaServed: ['Goreme','Urgup','Uchisar','Avanos','Ortahisar','Cavusin','Kayseri Airport','Nevsehir Airport'],
     identifier: `TURSAB ${SITE.tursab}`,
     parentOrganization: { '@type': 'Organization', name: SITE.company },
+    sameAs: SITE.social,
   };
   return <html lang="en"><head><script src="https://analytics.ahrefs.com/analytics.js" data-key="JtSCb+u8cD998Q5+cUfyTg" async /></head><body><JsonLd data={org} /><Header />{children}<Footer /></body></html>;
 }

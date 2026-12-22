@@ -8,6 +8,15 @@ export const SITE = {
   whatsappDirectMessageZh: '您好，我想咨询机场接送服务。',
   company: 'Ekwo Travel & Outdoor Travel Agency',
   tursab: '7896',
+  // Official social profiles (owner, 2026-12-22): used as schema.org sameAs and in llms.txt
+  social: [
+    'https://www.youtube.com/@CappadociaAirportShuttle',
+    'https://www.instagram.com/cappadociaairportshuttle/',
+    'https://www.facebook.com/cappadociaairportshuttle',
+    'https://www.pinterest.com/cappadociaairportshuttle/',
+    'https://www.threads.com/@cappadociaairportshuttle',
+    'https://x.com/CappaShuttle',
+  ],
 };
 
 export const airports = {
