@@ -11,7 +11,7 @@
 - Arrival: the driver or representative meets passengers at the terminal exit with a sign showing the name on the reservation.
 - Flights: arrival flights are monitored and the pickup is arranged around the updated arrival time; passengers send flight changes on WhatsApp.
 - Cave hotels: some historic lanes are too narrow for a large vehicle, so a nearby safe stop may be confirmed for the specific hotel.
-- Booking needs: flight number, full hotel name, passenger names and passport numbers.
+- Booking needs: flight number, full hotel name and passenger names.
 
 ## Distances and typical driving times (approximate)
 | Town | From Kayseri Airport (ASR) | From Nevsehir Airport (NAV) |

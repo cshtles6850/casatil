@@ -96,11 +96,14 @@ export default function HomePage() {
       </div>
     </div></section>
 
-    <section className="section"><div className="container airport-comparison-tables">
-      <div className="section-head"><div className="kicker">Distances & times</div><h2>Cappadocia airport transfer distances and driving times</h2><p>Approximate road distance and typical driving time from each airport to the Cappadocia towns we serve. Nevsehir Airport (NAV) is closer by road to most towns; Kayseri Airport (ASR) often has more flight options.</p></div>
+    <section className="section"><div className="container airport-comparison-tables home-route-table">
+      <div className="section-head"><div className="kicker">Routes, distances & times</div><h2>Cappadocia airport shuttle routes, distances and driving times</h2><p>Approximate road distance and typical driving time from each airport to the Cappadocia towns we serve. Choose a cell for the arrival route (airport → hotel), or the return link for the hotel → airport journey. Nevsehir Airport (NAV) is closer by road to most towns; Kayseri Airport (ASR) often has more flight options.</p></div>
       <div className="table-scroll"><table>
-        <thead><tr><th scope="col">Hotel town</th><th scope="col">From Kayseri Airport (ASR)</th><th scope="col">From Nevsehir Airport (NAV)</th></tr></thead>
-        <tbody>{townKeys.map((key) => <tr key={key}><th scope="row">{towns[key].name}</th><td>{towns[key].distanceKayseri} · {towns[key].timeKayseri}</td><td>{towns[key].distanceNevsehir} · {towns[key].timeNevsehir}</td></tr>)}</tbody>
+        <thead><tr><th scope="col">Hotel town</th><th scope="col">Kayseri Airport (ASR)</th><th scope="col">Nevsehir Airport (NAV)</th></tr></thead>
+        <tbody>{townKeys.map((key) => <tr key={key}><th scope="row">{towns[key].name}</th>
+          <td><Link href={`/kayseri-airport-to-${key}-shuttle`} className="route-cell-main"><strong>Kayseri Airport → {towns[key].name}</strong><span>{towns[key].distanceKayseri} · {towns[key].timeKayseri}</span></Link><Link href={`/${key}-to-kayseri-airport-shuttle`} className="route-cell-return">Return: {towns[key].name} → Kayseri Airport</Link></td>
+          <td><Link href={`/nevsehir-airport-to-${key}-shuttle`} className="route-cell-main"><strong>Nevsehir Airport → {towns[key].name}</strong><span>{towns[key].distanceNevsehir} · {towns[key].timeNevsehir}</span></Link><Link href={`/${key}-to-nevsehir-airport-shuttle`} className="route-cell-return">Return: {towns[key].name} → Nevsehir Airport</Link></td>
+        </tr>)}</tbody>
       </table></div>
       <p className="small-copy">Shared shuttle {shuttleOneWayPrice('kayseri') === shuttleOneWayPrice('nevsehir') ? `${formatEuro(shuttleOneWayPrice('kayseri'))} per person one way from either airport` : `${formatEuro(shuttleOneWayPrice('kayseri'))} (ASR) or ${formatEuro(shuttleOneWayPrice('nevsehir'))} (NAV) per person one way`}, with hotel drop-off. Driving times depend on traffic, weather and the number of hotel stops on a shared run.</p>
     </div></section>
@@ -111,22 +114,6 @@ export default function HomePage() {
         <Link href="/kayseri-airport-shuttle" className="card card-link"><h3>Kayseri Airport Shuttle (ASR)</h3><p>Service for Goreme, Urgup, Uchisar, Avanos, Ortahisar and Cavusin. Vito {formatEuro(privateOneWayPrice('kayseri','vito'))} / vehicle / way · Sprinter {formatEuro(privateOneWayPrice('kayseri','sprinter'))} / vehicle / way.</p></Link>
         <Link href="/nevsehir-airport-shuttle" className="card card-link"><h3>Nevsehir Airport Shuttle (NAV)</h3><p>Shorter road access to many central towns. Vito {formatEuro(privateOneWayPrice('nevsehir','vito'))} / vehicle / way · Sprinter {formatEuro(privateOneWayPrice('nevsehir','sprinter'))} / vehicle / way.</p></Link>
         <Link href="/kayseri-or-nevsehir-airport-for-cappadocia" className="card card-link"><h3>Kayseri or Nevsehir?</h3><p>Compare airport distance, flight convenience and transfer cost before choosing.</p></Link>
-      </div>
-    </div></section>
-
-    <section className="section"><div className="container">
-      <div className="section-head"><div className="kicker">Airport → hotel</div><h2>All Cappadocia arrival routes</h2><p>Each route shows the airport-specific distance, typical road time, hotel-access details and booking information for that journey.</p></div>
-      <div className="route-groups">
-        <div><h3>Kayseri Airport (ASR)</h3><div className="route-link-grid">{townKeys.map((key) => <Link key={key} href={`/kayseri-airport-to-${key}-shuttle`}><strong>Kayseri Airport → {towns[key].name}</strong><span>{towns[key].distanceKayseri} · {towns[key].timeKayseri}</span><span>{formatEuro(shuttleOneWayPrice('kayseri'))} / person / way · shared shuttle · cash to driver</span></Link>)}</div></div>
-        <div><h3>Nevsehir Airport (NAV)</h3><div className="route-link-grid">{townKeys.map((key) => <Link key={key} href={`/nevsehir-airport-to-${key}-shuttle`}><strong>Nevsehir Airport → {towns[key].name}</strong><span>{towns[key].distanceNevsehir} · {towns[key].timeNevsehir}</span><span>{formatEuro(shuttleOneWayPrice('nevsehir'))} / person / way · shared shuttle · cash to driver</span></Link>)}</div></div>
-      </div>
-    </div></section>
-
-    <section className="section section-muted"><div className="container">
-      <div className="section-head"><div className="kicker">Hotel → airport</div><h2>Return shuttle routes for the flight home</h2><p>Return shuttle planning includes pickup timing, hotel access, flight changes and the airport-arrival margin needed before departure.</p></div>
-      <div className="route-groups">
-        <div><h3>To Kayseri Airport (ASR)</h3><div className="route-link-grid">{townKeys.map((key) => <Link key={key} href={`/${key}-to-kayseri-airport-shuttle`}><strong>{towns[key].name} → Kayseri Airport</strong><span>{towns[key].distanceKayseri} · {towns[key].timeKayseri}</span><span>{formatEuro(shuttleOneWayPrice('kayseri'))} / person / way · shared shuttle · cash to driver</span></Link>)}</div></div>
-        <div><h3>To Nevsehir Airport (NAV)</h3><div className="route-link-grid">{townKeys.map((key) => <Link key={key} href={`/${key}-to-nevsehir-airport-shuttle`}><strong>{towns[key].name} → Nevsehir Airport</strong><span>{towns[key].distanceNevsehir} · {towns[key].timeNevsehir}</span><span>{formatEuro(shuttleOneWayPrice('nevsehir'))} / person / way · shared shuttle · cash to driver</span></Link>)}</div></div>
       </div>
     </div></section>
 
