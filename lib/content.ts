@@ -2990,7 +2990,7 @@ const rawPages: SeoPage[] = [
     "faq": [
       {
         "q": "What time will I be picked up for my Kayseri Airport flight?",
-        "a": "We send you your pickup time before your flight. It is usually about 3 hours before departure, but there is no single fixed time for every booking, because it depends on your flight and the other hotel stops on a shared run. This is enough time: Kayseri Airport is small and far less crowded than the Istanbul airports, so check-in and security are usually done quickly. We have been running this service for years and not one of our passengers has missed a flight."
+        "a": "We send you your pickup time before your flight. It is usually about 3 hours before departure, but there is no single fixed time for every booking, because it depends on your flight and the other hotel stops on a shared run. This is enough time: Kayseri Airport is small and far less crowded than the Istanbul airports, so check-in and security are usually done quickly. We have been running this service for years and carry more than 400 passengers a day, and not one of them has been late for a flight because of our transfer."
       },
       {
         "q": "How much is a shuttle from Cavusin to Kayseri Airport?",
