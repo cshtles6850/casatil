@@ -104,20 +104,16 @@ export default function ChineseHomePage() {
       </div>
     </div></section>
 
-    <section className="section"><div className="container">
-      <div className="section-head"><div className="kicker">机场 → 酒店</div><h2>12 条抵达路线</h2><p>每条路线分别说明对应机场的距离、参考车程、酒店通行和预订信息。</p></div>
-      <div className="route-groups">
-        <div><h3>开塞利机场（ASR）</h3><div className="route-link-grid">{townKeys.map((key)=><Link key={key} href={`/zh-cn/kayseri-airport-to-${key}-shuttle`}><strong>开塞利机场 → {zhTownNames[key]}</strong><span>{towns[key].distanceKayseri} · {towns[key].timeKayseri}</span><span>{formatEuro(shuttleOneWayPrice('kayseri'))} / 人 / 单程 · 拼车 · 现金付司机</span></Link>)}</div></div>
-        <div><h3>内夫谢希尔机场（NAV）</h3><div className="route-link-grid">{townKeys.map((key)=><Link key={key} href={`/zh-cn/nevsehir-airport-to-${key}-shuttle`}><strong>内夫谢希尔机场 → {zhTownNames[key]}</strong><span>{towns[key].distanceNevsehir} · {towns[key].timeNevsehir}</span><span>{formatEuro(shuttleOneWayPrice('nevsehir'))} / 人 / 单程 · 拼车 · 现金付司机</span></Link>)}</div></div>
-      </div>
-    </div></section>
-
-    <section className="section section-muted"><div className="container">
-      <div className="section-head"><div className="kicker">酒店 → 机场</div><h2>12 条返程送机路线</h2><p>返程送机需要重点确认接车时间、洞穴酒店会合点、航班变更以及前往机场所需的时间余量。</p></div>
-      <div className="route-groups">
-        <div><h3>前往开塞利机场（ASR）</h3><div className="route-link-grid">{townKeys.map((key)=><Link key={key} href={`/zh-cn/${key}-to-kayseri-airport-shuttle`}><strong>{zhTownNames[key]} → 开塞利机场</strong><span>{towns[key].distanceKayseri} · {towns[key].timeKayseri}</span><span>{formatEuro(shuttleOneWayPrice('kayseri'))} / 人 / 单程 · 拼车 · 现金付司机</span></Link>)}</div></div>
-        <div><h3>前往内夫谢希尔机场（NAV）</h3><div className="route-link-grid">{townKeys.map((key)=><Link key={key} href={`/zh-cn/${key}-to-nevsehir-airport-shuttle`}><strong>{zhTownNames[key]} → 内夫谢希尔机场</strong><span>{towns[key].distanceNevsehir} · {towns[key].timeNevsehir}</span><span>{formatEuro(shuttleOneWayPrice('nevsehir'))} / 人 / 单程 · 拼车 · 现金付司机</span></Link>)}</div></div>
-      </div>
+    <section className="section"><div className="container airport-comparison-tables home-route-table">
+      <div className="section-head"><div className="kicker">路线、距离和车程</div><h2>卡帕多奇亚机场班车路线、距离和车程</h2><p>从每座机场到我们服务的卡帕多奇亚各城镇的大致公路距离和一般车程。点击表格中的单元格查看抵达路线（机场 → 酒店），或点击返程链接查看酒店 → 机场路线。内夫谢希尔机场（NAV）到多数城镇的公路距离更近；开塞利机场（ASR）的航班通常更多。</p></div>
+      <div className="table-scroll"><table>
+        <thead><tr><th scope="col">酒店所在城镇</th><th scope="col">开塞利机场（ASR）</th><th scope="col">内夫谢希尔机场（NAV）</th></tr></thead>
+        <tbody>{townKeys.map((key)=><tr key={key}><th scope="row">{zhTownNames[key]}</th>
+          <td><Link href={`/zh-cn/kayseri-airport-to-${key}-shuttle`} className="route-cell-main"><strong>开塞利机场 → {zhTownNames[key]}</strong><span>{towns[key].distanceKayseri} · {towns[key].timeKayseri}</span></Link><Link href={`/zh-cn/${key}-to-kayseri-airport-shuttle`} className="route-cell-return">返程：{zhTownNames[key]} → 开塞利机场</Link></td>
+          <td><Link href={`/zh-cn/nevsehir-airport-to-${key}-shuttle`} className="route-cell-main"><strong>内夫谢希尔机场 → {zhTownNames[key]}</strong><span>{towns[key].distanceNevsehir} · {towns[key].timeNevsehir}</span></Link><Link href={`/zh-cn/${key}-to-nevsehir-airport-shuttle`} className="route-cell-return">返程：{zhTownNames[key]} → 内夫谢希尔机场</Link></td>
+        </tr>)}</tbody>
+      </table></div>
+      <p className="small-copy">拼车：开塞利机场（ASR）{formatEuro(shuttleOneWayPrice('kayseri'))} / 人 / 单程，内夫谢希尔机场（NAV）{formatEuro(shuttleOneWayPrice('nevsehir'))} / 人 / 单程，送到酒店，现金付司机。车程会受交通、天气以及拼车途中酒店停靠次数影响。</p>
     </div></section>
 
     <section className="section"><div className="container content-grid homepage-content-grid">
