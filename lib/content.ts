@@ -2951,7 +2951,7 @@ const rawPages: SeoPage[] = [
           },
           {
             "kind": "paragraph",
-            "text": "Payment is made **in cash to the driver**, in EUR, USD or TRY. Credit cards and online payments are not accepted."
+            "text": "Payment is made **in cash to the driver**, in TRY, USD, EUR or GBP. Credit cards and online payments are not accepted."
           },
           {
             "kind": "subheading",
@@ -2989,6 +2989,10 @@ const rawPages: SeoPage[] = [
     ],
     "faq": [
       {
+        "q": "What time will I be picked up for my Kayseri Airport flight?",
+        "a": "We send you your pickup time before your flight. It is usually about 3 hours before departure, but there is no single fixed time for every booking, because it depends on your flight and the other hotel stops on a shared run. This is enough time: Kayseri Airport is small and far less crowded than the Istanbul airports, so check-in and security are usually done quickly. We have been running this service for years and not one of our passengers has missed a flight."
+      },
+      {
         "q": "How much is a shuttle from Cavusin to Kayseri Airport?",
         "a": "A shared shuttle costs {{PRICE:kayseri:shuttle}} per passenger, one way. A private Mercedes Vito costs {{PRICE:kayseri:vito}} per vehicle for up to five passengers, while a private Sprinter costs {{PRICE:kayseri:sprinter}} per vehicle for up to 16 passengers."
       },
@@ -3007,6 +3011,18 @@ const rawPages: SeoPage[] = [
       {
         "q": "Can I book the return journey from Kayseri Airport to Cavusin?",
         "a": "Yes. You can request a round-trip booking. For information about arriving in Cappadocia, see our [[Kayseri Airport to Cavusin shuttle|kayseri-airport-to-cavusin-shuttle]] page."
+      },
+      {
+        "q": "Can I cancel my Cavusin to Kayseri Airport transfer?",
+        "a": "Yes. Cancellation is free up to 24 hours before your transfer. Since nothing is charged in advance and you pay the driver in cash, there is no refund to process."
+      },
+      {
+        "q": "How do I pay, and which currencies are accepted?",
+        "a": "Payment is in cash to the driver. Turkish lira (TRY), US dollars (USD), euros (EUR) and British pounds (GBP) are all accepted. Credit cards and online payments are not accepted."
+      },
+      {
+        "q": "Can winter weather or early-morning balloon traffic make the journey longer?",
+        "a": "Yes. In winter, and on early mornings when hot-air balloon traffic is on the roads, the drive can take longer. Our drivers plan for this and set off with extra time."
       }
     ],
     "related": [
