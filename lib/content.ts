@@ -301,7 +301,7 @@ const rawPages: SeoPage[] = [
           },
           {
             "kind": "paragraph",
-            "text": "Payment is made in cash to the driver. We accept EUR, USD and TRY cash. Credit and debit card payments and online payments are not available."
+            "text": "Payment is made in cash to the driver. We accept TRY, USD, EUR and GBP cash. Credit and debit card payments and online payments are not available."
           },
           {
             "kind": "paragraph",
@@ -622,6 +622,7 @@ const rawPages: SeoPage[] = [
           "• Euros (EUR)",
           "• US dollars (USD)",
           "• Turkish lira (TRY)",
+          "• British pounds (GBP)",
           "Credit cards, debit cards and online payments are not accepted.",
           "Shared-shuttle prices are calculated per passenger, while private-transfer prices are calculated per vehicle. Review the applicable total in the booking form or on our [[Airport Transfer Prices|airport-transfer-prices]] page.",
           "Select your arrival or departure airport, hotel town, preferred service and passenger count using the existing booking form.",
@@ -703,6 +704,10 @@ const rawPages: SeoPage[] = [
           {
             "kind": "paragraph",
             "text": "• Turkish lira (TRY)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• British pounds (GBP)"
           },
           {
             "kind": "paragraph",
@@ -855,7 +860,7 @@ const rawPages: SeoPage[] = [
       },
       {
         "q": "Can I pay for my transfer by card?",
-        "a": "No. Payment is made in cash to the driver. EUR, USD and TRY cash are accepted. Credit cards, debit cards and online payments are not available."
+        "a": "No. Payment is made in cash to the driver. TRY, USD, EUR and GBP cash are accepted. Credit cards, debit cards and online payments are not available."
       }
     ],
     "related": [
@@ -1215,7 +1220,7 @@ const rawPages: SeoPage[] = [
           "Please provide an active WhatsApp number and check your confirmation details before traveling.",
           "Payment is made **in cash to the driver**.",
           "The accepted cash currencies are:",
-          "Euros (EUR)  ·  US dollars (USD)  ·  Turkish lira (TRY)",
+          "Turkish lira (TRY) · US dollars (USD) · Euros (EUR) · British pounds (GBP)",
           "Credit cards, debit cards and online payments are not accepted.",
           "Private transfer fares are calculated per vehicle. Your applicable total depends on the airport, vehicle and journey selected in the booking form.",
           "You can also review the [[Airport Transfer Prices|airport-transfer-prices]] page."
@@ -1255,7 +1260,7 @@ const rawPages: SeoPage[] = [
           },
           {
             "kind": "paragraph",
-            "text": "Euros (EUR)  ·  US dollars (USD)  ·  Turkish lira (TRY)"
+            "text": "Turkish lira (TRY) · US dollars (USD) · Euros (EUR) · British pounds (GBP)"
           },
           {
             "kind": "paragraph",
@@ -1341,7 +1346,7 @@ const rawPages: SeoPage[] = [
       },
       {
         "q": "How can I pay for my private transfer?",
-        "a": "Pay in cash to the driver. EUR, USD and TRY cash are accepted. Credit cards, debit cards and online payments are not accepted."
+        "a": "Pay in cash to the driver. TRY, USD, EUR and GBP cash are accepted. Credit cards, debit cards and online payments are not accepted."
       }
     ],
     "related": [
@@ -1395,11 +1400,15 @@ const rawPages: SeoPage[] = [
       {
         "heading": "Payment, Currency and Booking Details",
         "paragraphs": [
-          "Prices are published in EUR and payment is made in cash to the driver; USD or TRY cash is also possible using the current exchange rate at the time of payment. Round trip is simply two one-way journeys at the published rate — no separate package price. The booking still needs flight number, hotel, passenger names, and is confirmed once these reservation details are checked on WhatsApp — this matters especially for unusual hotel access, mixed-airport itineraries, or requests outside the standard shared-shuttle coverage."
+          "Prices are published in EUR and payment is made in cash to the driver; TRY, USD, EUR or GBP cash is also possible using the current exchange rate at the time of payment. Round trip is simply two one-way journeys at the published rate — no separate package price. The booking still needs flight number, hotel, passenger names, and is confirmed once these reservation details are checked on WhatsApp — this matters especially for unusual hotel access, mixed-airport itineraries, or requests outside the standard shared-shuttle coverage."
         ]
       }
     ],
     "faq": [
+      {
+        "q": "Can I cancel my transfer?",
+        "a": "Cancellation is free. Please let us know at least 24 hours in advance if possible. There is no prepayment, so no refund is needed."
+      },
       {
         "q": "How much is Cappadocia airport shuttle?",
         "a": "Kayseri Airport is {{PRICE:kayseri:shuttle}} per person one way; Nevsehir Airport is {{PRICE:nevsehir:shuttle}} per person one way."
@@ -1433,8 +1442,8 @@ const rawPages: SeoPage[] = [
         "a": "The published airport-based private price is the same for the supported central service towns."
       },
       {
-        "q": "Can I pay USD or TRY?",
-        "a": "Cash payment can be arranged in USD or TRY using the current exchange rate at the time of payment."
+        "q": "Can I pay TRY, USD, EUR or GBP?",
+        "a": "Cash payment can be arranged in TRY, USD, EUR or GBP using the current exchange rate at the time of payment."
       },
       {
         "q": "Does round trip get a discount?",
@@ -2990,7 +2999,7 @@ const rawPages: SeoPage[] = [
     "faq": [
       {
         "q": "What time will I be picked up for my Kayseri Airport flight?",
-        "a": "We send you your pickup time before your flight. It is usually about 3 hours before departure, but there is no single fixed time for every booking, because it depends on your flight and the other hotel stops on a shared run. This is enough time: Kayseri Airport is small and far less crowded than the Istanbul airports, so check-in and security are usually done quickly. We have been running this service for years and carry more than 400 passengers a day, and not one of them has been late for a flight because of our transfer."
+        "a": "We send you your pickup time before your flight. It is usually about 3 hours before departure, but there is no single fixed time for every booking, because it depends on your flight and the other hotel stops on a shared run. We plan the pickup time to allow sufficient time to reach the airport and complete departure procedures. Across our transfer booking operations, we handle an average of more than 400 passengers per day."
       },
       {
         "q": "How much is a shuttle from Cavusin to Kayseri Airport?",
@@ -3014,7 +3023,7 @@ const rawPages: SeoPage[] = [
       },
       {
         "q": "Can I cancel my Cavusin to Kayseri Airport transfer?",
-        "a": "Yes. Cancellation is free up to 24 hours before your transfer. Since nothing is charged in advance and you pay the driver in cash, there is no refund to process."
+        "a": "Cancellation is free. Please let us know at least 24 hours in advance if possible. There is no prepayment, so no refund is needed."
       },
       {
         "q": "How do I pay, and which currencies are accepted?",

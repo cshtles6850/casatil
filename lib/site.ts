@@ -1,3 +1,13 @@
+// Official social profiles (owner, 2026-12-22).
+export const socialProfiles = [
+  { name: 'YouTube', url: 'https://www.youtube.com/@CappadociaAirportShuttle' },
+  { name: 'Instagram', url: 'https://www.instagram.com/cappadociaairportshuttle/' },
+  { name: 'Facebook', url: 'https://www.facebook.com/cappadociaairportshuttle' },
+  { name: 'Pinterest', url: 'https://www.pinterest.com/cappadociaairportshuttle/' },
+  { name: 'Threads', url: 'https://www.threads.com/@cappadociaairportshuttle' },
+  { name: 'X', url: 'https://x.com/CappaShuttle' },
+] as const;
+
 export const SITE = {
   name: 'Cappadocia Airport Shuttle',
   domain: 'https://cappadociaairportshuttle.com',
@@ -8,15 +18,7 @@ export const SITE = {
   whatsappDirectMessageZh: '您好，我想咨询机场接送服务。',
   company: 'Ekwo Travel & Outdoor Travel Agency',
   tursab: '7896',
-  // Official social profiles (owner, 2026-12-22): used as schema.org sameAs and in llms.txt
-  social: [
-    'https://www.youtube.com/@CappadociaAirportShuttle',
-    'https://www.instagram.com/cappadociaairportshuttle/',
-    'https://www.facebook.com/cappadociaairportshuttle',
-    'https://www.pinterest.com/cappadociaairportshuttle/',
-    'https://www.threads.com/@cappadociaairportshuttle',
-    'https://x.com/CappaShuttle',
-  ],
+  social: socialProfiles.map(profile => profile.url),
 };
 
 export const airports = {

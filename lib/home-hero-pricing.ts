@@ -1,4 +1,4 @@
-import { formatEuro, shuttleOneWayPrice } from './prices';
+import { formatEuro, privateOneWayPrice, shuttleOneWayPrice } from './prices';
 
 export type HomeHeroLocale = 'en' | 'zh-CN' | 'es' | 'pt-BR' | 'ko' | 'ja';
 
@@ -90,4 +90,17 @@ export function mobileShuttlePriceLabel(locale: HomeHeroLocale, airport?: 'kayse
   if (locale === 'es') return `NAV ${nav} · ASR ${asr} / persona`;
   if (locale === 'pt-BR') return `NAV ${nav} · ASR ${asr} / pessoa`;
   return `NAV ${nav} · ASR ${asr} / person`;
+}
+
+export function mobilePrivatePriceLabel(locale: HomeHeroLocale) {
+  const price = formatEuro(Math.min(...(['kayseri', 'nevsehir'] as const)
+    .flatMap(airport => (['vito', 'sprinter'] as const).map(vehicle => privateOneWayPrice(airport, vehicle)))));
+  switch (locale) {
+    case 'zh-CN': return `${price} 起 / 车`;
+    case 'es': return `Desde ${price} / vehículo`;
+    case 'pt-BR': return `A partir de ${price} / veículo`;
+    case 'ko': return `차량당 ${price}부터`;
+    case 'ja': return `1台 ${price}から`;
+    default: return `From ${price} / vehicle`;
+  }
 }

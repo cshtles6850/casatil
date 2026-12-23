@@ -11,7 +11,7 @@ import { RichText } from '@/components/RichText';
 import { airports, SITE, towns } from '@/lib/site';
 import { zhPageBySlug, zhPages, zhPrettySlug, zhTownNames, type ZhSeoPage } from '@/lib/content-zh';
 import { guideInlineBookingSectionCount, pageHasBookingForm, pageUsesGuideInlineBooking, pageShowsBookingInfoChecklist } from '@/lib/booking-visibility';
-import { mobileShuttlePriceLabel } from '@/lib/home-hero-pricing';
+import { mobilePrivatePriceLabel, mobileShuttlePriceLabel } from '@/lib/home-hero-pricing';
 import { formatEuro, privateOneWayPrice, shuttleOneWayPrice } from '@/lib/prices';
 
 export const dynamicParams = false;
@@ -226,6 +226,6 @@ export default async function ChineseSeoPage({ params }: { params: Promise<{ slu
       </>}
     </div></section>
 
-    {hasBookingForm && <MobileBookingCta priceLabel={mobileShuttlePriceLabel('zh-CN', page.route?.airport)} bookLabel="立即预订" ariaLabel="快速预订" />}
+    {hasBookingForm && <MobileBookingCta priceLabel={page.slug === 'private-airport-transfer-cappadocia' ? mobilePrivatePriceLabel('zh-CN') : mobileShuttlePriceLabel('zh-CN', page.route?.airport)} bookLabel="立即预订" ariaLabel="快速预订" />}
   </main>;
 }

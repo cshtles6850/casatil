@@ -25,9 +25,9 @@ const homeFaq = [
   ['可以同时预订接机和送机吗？','可以。选择“往返”并分别填写抵达航班和离港航班。'],
   ['私人 Vito 多少钱？',`开塞利机场每车 ${formatEuro(privateOneWayPrice('kayseri','vito'))}/单程，内夫谢希尔机场每车 ${formatEuro(privateOneWayPrice('nevsehir','vito'))}/单程，最多 5 位乘客。`],
   ['私人 Sprinter 多少钱？',`开塞利机场每车 ${formatEuro(privateOneWayPrice('kayseri','sprinter'))}/单程，内夫谢希尔机场每车 ${formatEuro(privateOneWayPrice('nevsehir','sprinter'))}/单程，最多 16 位乘客。`],
-  ['怎么付款？','按确认方式现金支付给司机。价格以 EUR 标示；如需用 USD 或 TRY 现金支付，应以付款时的当前汇率为准。'],
+  ['怎么付款？','车费仅以现金支付给司机，接受 TRY、USD、EUR 和 GBP。价格以 EUR 标示，其他币种按付款时的汇率结算。'],
   ['机场会有人接我吗？','预订确认后，会通过 WhatsApp 发送机场会合信息，并使用预订中的乘客姓名进行接机核对。'],
-  ['航班晚点怎么办？','尽快在 WhatsApp 更新航班。拼车涉及其他乘客，因此新的安排需要重新确认。'],
+  ['航班晚点怎么办？','我们会跟踪您的抵达航班。如果同一航班延误，我们会按新的抵达时间等待，不收取额外费用。如果航班号变更，请通过 WhatsApp 发送新的航班信息，我们会重新确认是否有空位或车辆。'], ['可以取消接送预订吗？','取消免费。如有可能，请至少提前 24 小时通知我们。无需预付款，因此没有退款手续。'], ['找不到司机或司机迟到怎么办？','请通过 WhatsApp 联系我们。团队会协助处理，必要时安排其他交通方式。'],
   ['洞穴酒店都能停到门口吗？','不一定。部分老街不适合大型车辆通行或等待，会为具体酒店确认附近安全上下客点。'],
 ] as const;
 
@@ -35,7 +35,7 @@ export default function ChineseHomePage() {
   const heroPricing = homeHeroPricing('zh-CN');
   const serviceSchema = {
     '@context':'https://schema.org','@type':'Service',name:'卡帕多奇亚机场接送',
-    provider:{'@type':'TravelAgency',name:SITE.name,url:`${SITE.domain}/zh-cn`},
+    provider:{'@type':'TravelAgency',name:SITE.name,url:`${SITE.domain}/zh-cn`,sameAs:SITE.social},
     areaServed:[
       {'@type':'Airport',name:'Kayseri Airport',alternateName:'开塞利机场',iataCode:'ASR'},
       {'@type':'Airport',name:'Nevsehir Kapadokya Airport',alternateName:'内夫谢希尔机场',iataCode:'NAV'},

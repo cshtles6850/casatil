@@ -460,6 +460,7 @@ const rawPtPages: PtSeoPage[] = [
           "• Euro (EUR)",
           "• Dólar americano (USD)",
           "• Lira turca (TRY)",
+          "• Libra esterlina (GBP)",
           "Não aceitamos cartões de crédito ou débito nem pagamentos online.",
           "No shuttle compartilhado, o valor é calculado por passageiro. No transfer privativo, o preço é por veículo. O formulário apresenta o total correspondente ao serviço e ao trajeto selecionados.",
           "Para consultar e comparar os valores atuais, acesse nossa página de [[preços de transfer do aeroporto|airport-transfer-prices]].",
@@ -518,6 +519,10 @@ const rawPtPages: PtSeoPage[] = [
           {
             "kind": "paragraph",
             "text": "• Lira turca (TRY)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Libra esterlina (GBP)"
           },
           {
             "kind": "paragraph",
@@ -850,7 +855,7 @@ const rawPtPages: PtSeoPage[] = [
           "Confira se o número de WhatsApp informado está correto e se você consegue receber mensagens sobre o transfer.",
           "O pagamento é feito **em dinheiro ao motorista**.",
           "Aceitamos dinheiro em:",
-          "Euros (EUR) · Dólares americanos (USD) · Liras turcas (TRY)",
+          "Liras turcas (TRY) · Dólares americanos (USD) · Euros (EUR) · Libras esterlinas (GBP)",
           "Não aceitamos cartões de crédito, cartões de débito nem pagamentos online.",
           "O shuttle compartilhado é cobrado por passageiro, enquanto o transfer privativo é cobrado por veículo.",
           "Consulte o valor total do serviço e trajeto escolhidos no formulário ou na nossa página de [[preços de transfer para os aeroportos|airport-transfer-prices]]."
@@ -926,7 +931,7 @@ const rawPtPages: PtSeoPage[] = [
           },
           {
             "kind": "paragraph",
-            "text": "Euros (EUR) · Dólares americanos (USD) · Liras turcas (TRY)"
+            "text": "Liras turcas (TRY) · Dólares americanos (USD) · Euros (EUR) · Libras esterlinas (GBP)"
           },
           {
             "kind": "paragraph",
@@ -1080,7 +1085,7 @@ const rawPtPages: PtSeoPage[] = [
       },
       {
         "q": "Posso pagar com cartão? Quais moedas são aceitas?",
-        "a": "Não aceitamos cartões de crédito ou débito nem pagamentos online. O pagamento é feito em dinheiro ao motorista, em euros (EUR), dólares americanos (USD) ou liras turcas (TRY)."
+        "a": "Não aceitamos cartões de crédito ou débito nem pagamentos online. O pagamento é feito em dinheiro ao motorista, em liras turcas (TRY), dólares americanos (USD), euros (EUR) ou libras esterlinas (GBP)."
       }
     ],
     "related": [
@@ -1451,7 +1456,7 @@ const rawPtPages: PtSeoPage[] = [
           "Por isso, informe um número de WhatsApp correto e ativo e confira os dados recebidos antes da viagem.",
           "O pagamento é realizado **em dinheiro ao motorista**.",
           "Aceitamos as seguintes moedas em espécie:",
-          "**Euro (EUR) · Dólar americano (USD) · Lira turca (TRY)**",
+          "**Lira turca (TRY) · Dólar americano (USD) · Euro (EUR) · Libra esterlina (GBP)**",
           "Não aceitamos cartões de crédito, cartões de débito nem pagamentos online.",
           "O transfer privativo é cobrado por veículo. O valor total depende do aeroporto, do tipo de veículo e do trajeto selecionados no formulário de reserva.",
           "Para consultar as tarifas, acesse nossa página de [[preços de transfer para os aeroportos|airport-transfer-prices]]."
@@ -1491,7 +1496,7 @@ const rawPtPages: PtSeoPage[] = [
           },
           {
             "kind": "paragraph",
-            "text": "**Euro (EUR) · Dólar americano (USD) · Lira turca (TRY)**"
+            "text": "**Lira turca (TRY) · Dólar americano (USD) · Euro (EUR) · Libra esterlina (GBP)**"
           },
           {
             "kind": "paragraph",
@@ -1577,7 +1582,7 @@ const rawPtPages: PtSeoPage[] = [
       },
       {
         "q": "Como posso pagar pelo transfer privativo?",
-        "a": "O pagamento é feito em dinheiro ao motorista. Aceitamos euros (EUR), dólares americanos (USD) e liras turcas (TRY). Não aceitamos cartões de crédito, cartões de débito nem pagamentos online."
+        "a": "O pagamento é feito em dinheiro ao motorista. Aceitamos liras turcas (TRY), dólares americanos (USD), euros (EUR) e libras esterlinas (GBP). Não aceitamos cartões de crédito, cartões de débito nem pagamentos online."
       }
     ],
     "related": [
@@ -1631,11 +1636,15 @@ const rawPtPages: PtSeoPage[] = [
       {
         "heading": "Pagamento, moeda e dados da reserva",
         "paragraphs": [
-          "Os preços são publicados em EUR e o pagamento é feito em dinheiro ao motorista. Também é possível combinar pagamento em USD ou TRY usando a cotação vigente no momento do pagamento. Ida e volta equivale simplesmente a dois trechos pelo preço publicado, sem tarifa especial de pacote. Para reservar, ainda precisamos do número do voo, hotel, nomes dos passageiros; a reserva é confirmada depois que esses dados forem verificados pelo WhatsApp. Isso é especialmente importante quando o acesso ao hotel é incomum, quando são usados aeroportos diferentes ou quando o pedido foge da cobertura padrão do shuttle compartilhado."
+          "Os preços são publicados em EUR e o pagamento é feito em dinheiro ao motorista. Também é possível combinar pagamento em TRY, USD, EUR ou GBP usando a cotação vigente no momento do pagamento. Ida e volta equivale simplesmente a dois trechos pelo preço publicado, sem tarifa especial de pacote. Para reservar, ainda precisamos do número do voo, hotel, nomes dos passageiros; a reserva é confirmada depois que esses dados forem verificados pelo WhatsApp. Isso é especialmente importante quando o acesso ao hotel é incomum, quando são usados aeroportos diferentes ou quando o pedido foge da cobertura padrão do shuttle compartilhado."
         ]
       }
     ],
     "faq": [
+      {
+        "q": "Posso cancelar meu transfer?",
+        "a": "O cancelamento é gratuito. Se possível, avise com pelo menos 24 horas de antecedência. Não há pagamento antecipado, portanto não há reembolso a processar."
+      },
       {
         "q": "Quanto custa o shuttle do aeroporto na Capadócia?",
         "a": "Kayseri custa {{PRICE:kayseri:shuttle}} por pessoa e por trecho; Nevsehir, {{PRICE:nevsehir:shuttle}} por pessoa e por trecho."
@@ -1669,8 +1678,8 @@ const rawPtPages: PtSeoPage[] = [
         "a": "A tarifa privativa publicada para cada aeroporto é a mesma nas cidades centrais atendidas."
       },
       {
-        "q": "Posso pagar em USD ou TRY?",
-        "a": "Sim. O pagamento em dinheiro em USD ou TRY pode ser combinado usando a cotação vigente no momento do pagamento."
+        "q": "Posso pagar em TRY, USD, EUR ou GBP?",
+        "a": "Sim. O pagamento em dinheiro em TRY, USD, EUR ou GBP pode ser combinado usando a cotação vigente no momento do pagamento."
       },
       {
         "q": "Há desconto para ida e volta?",
@@ -3207,7 +3216,7 @@ const rawPtPages: PtSeoPage[] = [
           },
           {
             "kind": "paragraph",
-            "text": "**Pagamento:** o valor é pago em dinheiro diretamente ao motorista. Aceitamos euros (EUR), dólares americanos (USD) ou liras turcas (TRY). Não aceitamos cartões de crédito ou débito, Apple Pay, Google Pay nem pagamentos online."
+            "text": "**Pagamento:** o valor é pago em dinheiro diretamente ao motorista. Aceitamos liras turcas (TRY), dólares americanos (USD), euros (EUR) ou libras esterlinas (GBP). Não aceitamos cartões de crédito ou débito, Apple Pay, Google Pay nem pagamentos online."
           },
           {
             "kind": "subheading",
@@ -3245,6 +3254,14 @@ const rawPtPages: PtSeoPage[] = [
       }
     ],
     "faq": [
+      {
+        "q": "A que horas será meu embarque para o voo de Kayseri?",
+        "a": "Planejamos o horário de embarque com tempo suficiente para chegar ao aeroporto e realizar os procedimentos de partida. No conjunto das nossas operações de reservas de transfers, atendemos em média mais de 400 passageiros por dia."
+      },
+      {
+        "q": "Posso cancelar meu transfer?",
+        "a": "O cancelamento é gratuito. Se possível, avise com pelo menos 24 horas de antecedência. Não há pagamento antecipado, portanto não há reembolso a processar."
+      },
       {
         "q": "Quanto custa o transfer de Cavusin para o Aeroporto de Kayseri?",
         "a": "O shuttle compartilhado custa {{PRICE:kayseri:shuttle}} por pessoa e por trecho. O transfer privativo em Mercedes Vito custa {{PRICE:kayseri:vito}} por veículo, para até 5 passageiros. O Mercedes Sprinter custa {{PRICE:kayseri:sprinter}} por veículo, para até 16 passageiros."
@@ -4091,7 +4108,7 @@ const rawPtPages: PtSeoPage[] = [
           "Se você estiver viajando com várias malas grandes, carrinho de bebê ou equipamentos volumosos, informe isso ao reservar. Dependendo do tamanho da bagagem e do grupo, pode ser necessário verificar a opção de transporte mais adequada.",
           "Para solicitar o serviço, tenha em mãos os nomes dos passageiros, o número do voo, a data da viagem, o nome completo do hotel e um contato de WhatsApp.",
           "Você pode reservar apenas a chegada, apenas a saída ou os dois trajetos.",
-          "O pagamento é feito em dinheiro diretamente ao motorista. Aceitamos euros (EUR), dólares americanos (USD) e liras turcas (TRY)."
+          "O pagamento é feito em dinheiro diretamente ao motorista. Aceitamos liras turcas (TRY), dólares americanos (USD), euros (EUR) e libras esterlinas (GBP)."
         ]
       }
     ],
