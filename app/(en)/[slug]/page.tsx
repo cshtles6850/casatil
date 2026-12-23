@@ -11,7 +11,7 @@ import { RichText } from '@/components/RichText';
 import { airports, SITE, towns } from '@/lib/site';
 import { pageBySlug, pages, prettySlug, type SeoPage } from '@/lib/content';
 import { guideInlineBookingSectionCount, pageHasBookingForm, pageUsesGuideInlineBooking, pageShowsBookingInfoChecklist } from '@/lib/booking-visibility';
-import { mobileShuttlePriceLabel } from '@/lib/home-hero-pricing';
+import { mobilePrivatePriceLabel, mobileShuttlePriceLabel } from '@/lib/home-hero-pricing';
 import { formatEuro, privateOneWayPrice, shuttleOneWayPrice } from '@/lib/prices';
 
 export const dynamicParams = false;
@@ -256,6 +256,6 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
       </>}
     </div></section>
 
-    {hasBookingForm && <MobileBookingCta priceLabel={mobileShuttlePriceLabel('en', page.route?.airport)} bookLabel="Book Now" ariaLabel="Quick booking" />}
+    {hasBookingForm && <MobileBookingCta priceLabel={page.slug === 'private-airport-transfer-cappadocia' ? mobilePrivatePriceLabel('en') : mobileShuttlePriceLabel('en', page.route?.airport)} bookLabel="Book Now" ariaLabel="Quick booking" />}
   </main>;
 }

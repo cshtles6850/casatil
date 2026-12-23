@@ -175,7 +175,7 @@ export async function POST(request: NextRequest) {
   ];
   const finalRows: Array<[string, string]> = [
     ['Toplam Fiyat', `EUR ${total}`],
-    ['Ödeme', 'Sürücüye nakit (EUR / USD / TRY)'],
+    ['Ödeme', 'Sürücüye nakit (TRY / USD / EUR / GBP)'],
     ['Notlar', data.notes || '—'],
   ];
 

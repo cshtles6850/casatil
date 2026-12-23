@@ -24,9 +24,9 @@ const homeFaq = [
   ['Can I book both airport arrival and hotel-to-airport return?', 'Yes. Select Round Trip and enter both arrival and departure flight information.'],
   ['How much is a private Vito?', `Kayseri Airport Vito is ${formatEuro(privateOneWayPrice('kayseri','vito'))} per vehicle one way; Nevsehir Airport Vito is ${formatEuro(privateOneWayPrice('nevsehir','vito'))} per vehicle one way. The Vito is for up to 5 passengers.`],
   ['How much is a private Sprinter?', `Kayseri Airport Sprinter is ${formatEuro(privateOneWayPrice('kayseri','sprinter'))} per vehicle one way; Nevsehir Airport Sprinter is ${formatEuro(privateOneWayPrice('nevsehir','sprinter'))} per vehicle one way. The Sprinter is for up to 16 passengers.`],
-  ['How do I pay for the transfer?', 'Payment is cash to the driver. Prices are shown in EUR; USD or TRY cash payment can be arranged using the current exchange rate at the time of payment.'],
+  ['How do I pay for the transfer?','Payment is made only in cash to the driver, in TRY, USD, EUR or GBP. Prices are displayed in EUR; other currencies use the exchange rate at the time of payment.'],
   ['Will the driver meet me at the airport?', 'Meeting details are confirmed on WhatsApp after the booking request, using the name on your reservation for the airport meeting sign.'],
-  ['What happens if my flight is delayed?', 'Send updated flight information on WhatsApp as early as possible, since a shared shuttle can involve several passengers and a schedule change needs to be reconfirmed.'],
+  ['What happens if my flight is delayed?','We monitor your arrival flight. If the same flight is delayed, we wait for its updated arrival time at no extra charge. If your flight number changes, send the new details via WhatsApp so we can check availability again.'], ['Can I cancel my transfer?','Cancellation is free. Please let us know at least 24 hours in advance if possible. There is no prepayment, so no refund is needed.'], ['What if I cannot find my driver or the driver is late?','Contact us on WhatsApp. Our team will assist and arrange alternative transport if necessary.'],
   ['Can a shuttle reach every cave hotel door?', 'Not always. Some historic lanes are too narrow or unsuitable for a large vehicle, so a nearby safe stopping point may be confirmed for the specific hotel.'],
 ] as const;
 
@@ -34,7 +34,7 @@ export default function HomePage() {
   const heroPricing = homeHeroPricing('en');
   const serviceSchema = {
     '@context': 'https://schema.org', '@type': 'Service', name: 'Cappadocia Airport Shuttle',
-    provider: { '@type': 'TravelAgency', name: SITE.name, url: SITE.domain },
+    provider: { '@type': 'TravelAgency', name: SITE.name, url: SITE.domain, sameAs: SITE.social },
     areaServed: [
       { '@type': 'Airport', name: 'Kayseri Airport', iataCode: 'ASR' },
       { '@type': 'Airport', name: 'Nevsehir Kapadokya Airport', alternateName: 'Nevsehir Airport', iataCode: 'NAV' },
