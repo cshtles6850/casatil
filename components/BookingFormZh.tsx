@@ -6,6 +6,8 @@ import { generateBookingId } from '@/lib/booking-id';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { TimeSelect, isValidTime } from './TimeSelect';
 import { PassengerCounter } from './PassengerCounter';
+import { VehicleCapacityNotice } from './VehicleCapacityNotice';
+import { useBookingSelection } from '@/lib/use-booking-selection';
 import { NumericDateInput } from './NumericDateInput';
 import { getBookingTiming, isAfterBookingDateTime, todayInIstanbul } from '@/lib/booking-time';
 import { privateOneWayPrice, privateTotal, shuttleOneWayPrice, shuttleTotal } from '@/lib/prices';
@@ -16,7 +18,6 @@ type TransferType = 'shuttle' | 'private';
 type Journey = 'one-way' | 'round-trip';
 type Direction = 'airport-hotel' | 'hotel-airport';
 type Airport = 'kayseri' | 'nevsehir';
-type Vehicle = 'vito' | 'sprinter';
 type Passenger = { fullName: string };
 type Town = 'goreme' | 'urgup' | 'uchisar' | 'avanos' | 'ortahisar' | 'cavusin';
 
@@ -60,18 +61,18 @@ export function BookingFormZh({
   initialAirport = 'kayseri',
   initialDirection = 'airport-hotel',
   initialTown = '',
+  initialTransferType = 'shuttle',
 }: {
   compact?: boolean;
   initialAirport?: Airport;
   initialDirection?: Direction;
   initialTown?: string;
+  initialTransferType?: TransferType;
 }) {
-  const [transferType, setTransferType] = useState<TransferType>('shuttle');
+  const { transferType, setTransferType, vehicle, setVehicle, passengers, setPassengers, autoSelectedSprinter } = useBookingSelection(initialTransferType);
   const [journey, setJourney] = useState<Journey>('one-way');
   const [direction, setDirection] = useState<Direction>(initialDirection);
   const [airport, setAirport] = useState<Airport>(initialAirport);
-  const [vehicle, setVehicle] = useState<Vehicle>('vito');
-  const [passengers, setPassengers] = useState(1);
   const [people, setPeople] = useState<Passenger[]>([{ fullName: '' }]);
   const [destination, setDestination] = useState<Town | ''>(() => initialTownKey(initialTown));
   const [hotel, setHotel] = useState('');
@@ -109,12 +110,6 @@ export function BookingFormZh({
     const timer = window.setInterval(() => setClockTick(Date.now()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    if (transferType !== 'private') return;
-    const max = vehicle === 'vito' ? 5 : 16;
-    if (passengers > max) setPassengers(max);
-  }, [transferType, vehicle, passengers]);
 
   useEffect(() => {
     setPeople((current) => Array.from({ length: passengers }, (_, index) => current[index] ?? { fullName: '' }));
@@ -301,8 +296,8 @@ export function BookingFormZh({
           <div className="field full">
             <label>接送服务</label>
             <div className="radio-row">
-              <label className="radio-card"><input type="radio" name="serviceType" checked={transferType === 'shuttle'} onChange={() => setTransferType('shuttle')} /> 拼车 · €{shuttleOneWayPrice(airport)}/人/单程</label>
-              <label className="radio-card"><input type="radio" name="serviceType" checked={transferType === 'private'} onChange={() => setTransferType('private')} /> 私人包车</label>
+              <label className="radio-card"><input type="radio" name="serviceType" value="shuttle" checked={transferType === 'shuttle'} onChange={() => setTransferType('shuttle')} /> 拼车 · €{shuttleOneWayPrice(airport)}/人/单程</label>
+              <label className="radio-card"><input type="radio" name="serviceType" value="private" checked={transferType === 'private'} onChange={() => setTransferType('private')} /> 私人包车</label>
             </div>
           </div>
 
@@ -343,7 +338,7 @@ export function BookingFormZh({
           </div>
 
           <div className="field full passenger-hotel-row">
-            <PassengerCounter id={`zh-passengers-${compact ? 'compact' : 'full'}`} label="乘客人数" value={passengers} max={transferType === 'private' ? (vehicle === 'vito' ? 5 : 16) : 16} onChange={setPassengers} />
+            <PassengerCounter id={`zh-passengers-${compact ? 'compact' : 'full'}`} label="乘客人数" value={passengers} max={16} onChange={setPassengers} />
             <div className="field passenger-hotel-field">
               <label htmlFor={`zh-hotel-${compact ? 'compact' : 'full'}`}>酒店 / 住宿</label>
               <input id={`zh-hotel-${compact ? 'compact' : 'full'}`} name="hotel" value={hotel} onChange={(e) => setHotel(sanitizeLatinHotel(e.target.value))} placeholder={destination ? `请填写${townZhLabels[destination]}的完整酒店名称` : '请填写完整酒店名称'} required /><div className="form-note">请仅填写完整酒店名称，不要填写街道地址，并使用拉丁字母。</div>
@@ -362,9 +357,10 @@ export function BookingFormZh({
             <div className="field full">
               <label>私人车型</label>
               <div className="radio-row">
-                <label className="radio-card"><input type="radio" name="vehicle" checked={vehicle === 'vito'} onChange={() => setVehicle('vito')} /> Vito · 最多 5 人 · <strong>€{privateOneWayPrice(airport, 'vito')}/单程</strong></label>
-                <label className="radio-card"><input type="radio" name="vehicle" checked={vehicle === 'sprinter'} onChange={() => setVehicle('sprinter')} /> Sprinter · 最多 16 人 · <strong>€{privateOneWayPrice(airport, 'sprinter')}/单程</strong></label>
+                <label className="radio-card"><input type="radio" name="vehicle" value="vito" checked={vehicle === 'vito'} disabled={passengers > 5} onChange={() => setVehicle('vito')} /> Vito · 最多 5 人 · <strong>€{privateOneWayPrice(airport, 'vito')}/单程</strong></label>
+                <label className="radio-card"><input type="radio" name="vehicle" value="sprinter" checked={vehicle === 'sprinter'} onChange={() => setVehicle('sprinter')} /> Sprinter · 最多 16 人 · <strong>€{privateOneWayPrice(airport, 'sprinter')}/单程</strong></label>
               </div>
+              <VehicleCapacityNotice locale="zh-CN" passengers={passengers} autoSelectedSprinter={autoSelectedSprinter} total={total} />
             </div>
           )}
 

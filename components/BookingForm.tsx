@@ -6,6 +6,8 @@ import { generateBookingId } from '@/lib/booking-id';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { TimeSelect, isValidTime } from './TimeSelect';
 import { PassengerCounter } from './PassengerCounter';
+import { VehicleCapacityNotice } from './VehicleCapacityNotice';
+import { useBookingSelection } from '@/lib/use-booking-selection';
 import { NumericDateInput } from './NumericDateInput';
 import { getBookingTiming, isAfterBookingDateTime, todayInIstanbul } from '@/lib/booking-time';
 import { privateOneWayPrice, privateTotal, shuttleOneWayPrice, shuttleTotal } from '@/lib/prices';
@@ -16,7 +18,6 @@ type TransferType = 'shuttle' | 'private';
 type Journey = 'one-way' | 'round-trip';
 type Direction = 'airport-hotel' | 'hotel-airport';
 type Airport = 'kayseri' | 'nevsehir';
-type Vehicle = 'vito' | 'sprinter';
 type Passenger = { fullName: string };
 type Town = 'goreme' | 'urgup' | 'uchisar' | 'avanos' | 'ortahisar' | 'cavusin';
 
@@ -46,18 +47,18 @@ export function BookingForm({
   initialAirport = 'kayseri',
   initialDirection = 'airport-hotel',
   initialTown = '',
+  initialTransferType = 'shuttle',
 }: {
   compact?: boolean;
   initialAirport?: Airport;
   initialDirection?: Direction;
   initialTown?: string;
+  initialTransferType?: TransferType;
 }) {
-  const [transferType, setTransferType] = useState<TransferType>('shuttle');
+  const { transferType, setTransferType, vehicle, setVehicle, passengers, setPassengers, autoSelectedSprinter } = useBookingSelection(initialTransferType);
   const [journey, setJourney] = useState<Journey>('one-way');
   const [direction, setDirection] = useState<Direction>(initialDirection);
   const [airport, setAirport] = useState<Airport>(initialAirport);
-  const [vehicle, setVehicle] = useState<Vehicle>('vito');
-  const [passengers, setPassengers] = useState(1);
   const [people, setPeople] = useState<Passenger[]>([{ fullName: '' }]);
   const [destination, setDestination] = useState<Town | ''>(() => initialTownKey(initialTown));
   const [hotel, setHotel] = useState('');
@@ -95,12 +96,6 @@ export function BookingForm({
     const timer = window.setInterval(() => setClockTick(Date.now()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    if (transferType !== 'private') return;
-    const max = vehicle === 'vito' ? 5 : 16;
-    if (passengers > max) setPassengers(max);
-  }, [transferType, vehicle, passengers]);
 
   useEffect(() => {
     setPeople((current) => Array.from({ length: passengers }, (_, index) => current[index] ?? { fullName: '' }));
@@ -283,8 +278,8 @@ export function BookingForm({
           <div className="field full">
             <label>Transfer service</label>
             <div className="radio-row">
-              <label className="radio-card"><input type="radio" name="serviceType" checked={transferType === 'shuttle'} onChange={() => setTransferType('shuttle')} /> Shuttle · €{shuttleOneWayPrice(airport)}/person/way</label>
-              <label className="radio-card"><input type="radio" name="serviceType" checked={transferType === 'private'} onChange={() => setTransferType('private')} /> Private vehicle</label>
+              <label className="radio-card"><input type="radio" name="serviceType" value="shuttle" checked={transferType === 'shuttle'} onChange={() => setTransferType('shuttle')} /> Shuttle · €{shuttleOneWayPrice(airport)}/person/way</label>
+              <label className="radio-card"><input type="radio" name="serviceType" value="private" checked={transferType === 'private'} onChange={() => setTransferType('private')} /> Private vehicle</label>
             </div>
           </div>
 
@@ -325,7 +320,7 @@ export function BookingForm({
           </div>
 
           <div className="field full passenger-hotel-row">
-            <PassengerCounter id={`passengers-${compact ? 'compact' : 'full'}`} label="Passenger count" value={passengers} max={transferType === 'private' ? (vehicle === 'vito' ? 5 : 16) : 16} onChange={setPassengers} />
+            <PassengerCounter id={`passengers-${compact ? 'compact' : 'full'}`} label="Passenger count" value={passengers} max={16} onChange={setPassengers} />
             <div className="field passenger-hotel-field">
               <label htmlFor={`hotel-${compact ? 'compact' : 'full'}`}>Hotel / accommodation</label>
               <input id={`hotel-${compact ? 'compact' : 'full'}`} name="hotel" value={hotel} onChange={(e) => setHotel(sanitizeLatinHotel(e.target.value))} placeholder={destination ? `Full hotel name in ${townLabels[destination]}` : 'Full hotel name'} required /><div className="form-note">Please enter only the full hotel name, not the street address. Use Latin letters.</div>
@@ -344,9 +339,10 @@ export function BookingForm({
             <div className="field full">
               <label>Private vehicle</label>
               <div className="radio-row">
-                <label className="radio-card"><input type="radio" name="vehicle" checked={vehicle === 'vito'} onChange={() => setVehicle('vito')} /> Vito · max 5 · <strong>€{privateOneWayPrice(airport, 'vito')}/way</strong></label>
-                <label className="radio-card"><input type="radio" name="vehicle" checked={vehicle === 'sprinter'} onChange={() => setVehicle('sprinter')} /> Sprinter · max 16 · <strong>€{privateOneWayPrice(airport, 'sprinter')}/way</strong></label>
+                <label className="radio-card"><input type="radio" name="vehicle" value="vito" checked={vehicle === 'vito'} disabled={passengers > 5} onChange={() => setVehicle('vito')} /> Vito · max 5 · <strong>€{privateOneWayPrice(airport, 'vito')}/way</strong></label>
+                <label className="radio-card"><input type="radio" name="vehicle" value="sprinter" checked={vehicle === 'sprinter'} onChange={() => setVehicle('sprinter')} /> Sprinter · max 16 · <strong>€{privateOneWayPrice(airport, 'sprinter')}/way</strong></label>
               </div>
+              <VehicleCapacityNotice locale="en" passengers={passengers} autoSelectedSprinter={autoSelectedSprinter} total={total} />
             </div>
           )}
 
