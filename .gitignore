@@ -30,3 +30,7 @@ competitor-research/
 
 # TypeScript local cache
 *.tsbuildinfo
+
+# Playwright generated reports
+/test-results/
+/playwright-report/
