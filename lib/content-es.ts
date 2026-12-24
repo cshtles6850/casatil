@@ -3433,7 +3433,7 @@ const rawEsPages: EsSeoPage[] = [
     "faq": [
       {
         "q": "¿A qué hora me recogerán para mi vuelo desde Kayseri?",
-        "a": "Planificamos la recogida con tiempo suficiente para llegar al aeropuerto y realizar los trámites de salida. En el conjunto de nuestras operaciones de reservas de traslados, atendemos una media de más de 400 pasajeros al día."
+        "a": "Planificamos la recogida con tiempo suficiente para llegar al aeropuerto y realizar los trámites de salida. En el conjunto de nuestras operaciones de reservas de traslados, atendemos una media de más de 400 pasajeros al día. Hasta la fecha, no hemos recibido ningún aviso de pasajeros que hayan perdido su vuelo a causa de nuestro servicio de traslado."
       },
       {
         "q": "¿Puedo cancelar mi traslado?",

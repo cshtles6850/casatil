@@ -3506,7 +3506,7 @@ const rawPtPages: PtSeoPage[] = [
     "faq": [
       {
         "q": "A que horas será meu embarque para o voo de Kayseri?",
-        "a": "Planejamos o horário de embarque com tempo suficiente para chegar ao aeroporto e realizar os procedimentos de partida. No conjunto das nossas operações de reservas de transfers, atendemos em média mais de 400 passageiros por dia."
+        "a": "Planejamos o horário de embarque com tempo suficiente para chegar ao aeroporto e realizar os procedimentos de partida. No conjunto das nossas operações de reservas de transfers, atendemos em média mais de 400 passageiros por dia. Até hoje, não recebemos nenhum relato de passageiros que tenham perdido o voo por causa do nosso serviço de transfer."
       },
       {
         "q": "Posso cancelar meu transfer?",

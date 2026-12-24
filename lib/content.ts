@@ -3244,7 +3244,7 @@ const rawPages: SeoPage[] = [
     "faq": [
       {
         "q": "What time will I be picked up for my Kayseri Airport flight?",
-        "a": "We send you your pickup time before your flight. It is usually about 3 hours before departure, but there is no single fixed time for every booking, because it depends on your flight and the other hotel stops on a shared run. We plan the pickup time to allow sufficient time to reach the airport and complete departure procedures. Across our transfer booking operations, we handle an average of more than 400 passengers per day."
+        "a": "We send you your pickup time before your flight. It is usually about 3 hours before departure, but there is no single fixed time for every booking, because it depends on your flight and the other hotel stops on a shared run. We plan the pickup time to allow sufficient time to reach the airport and complete departure procedures. Across our transfer booking operations, we handle an average of more than 400 passengers per day. To date, we have not received any reports of passengers missing their flights due to our transfer service."
       },
       {
         "q": "How much is a shuttle from Cavusin to Kayseri Airport?",
