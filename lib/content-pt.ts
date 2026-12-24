@@ -3505,20 +3505,28 @@ const rawPtPages: PtSeoPage[] = [
     ],
     "faq": [
       {
-        "q": "A que horas será meu embarque para o voo de Kayseri?",
-        "a": "Enviamos o horário de embarque antes do seu voo. Normalmente é cerca de 3 horas antes da partida, mas depende do seu voo e das outras paradas em hotéis do shuttle."
+        "q": "A que horas vou ser buscado no hotel?",
+        "a": "No shuttle compartilhado, normalmente buscamos você no hotel cerca de 3 horas antes do seu voo. Esse horário pode variar de acordo com o seu voo e o trajeto do shuttle. Enviamos o horário exato de embarque pelo WhatsApp antes do transfer. No transfer privativo, você escolhe o horário de embarque."
       },
       {
-        "q": "3 horas são suficientes? E se eu perder o voo?",
-        "a": "Normalmente deixamos você no aeroporto cerca de 75–90 minutos antes do seu voo. Como os aeroportos de Kayseri e Nevsehir são pequenos, esse tempo é suficiente para o check-in e a inspeção de segurança, que costumam levar apenas alguns minutos, e não horas como em grandes aeroportos como os de Istambul. Transportamos mais de 400 passageiros por dia e, até hoje, não recebemos nenhum relato de passageiros que tenham perdido o voo por causa do nosso serviço de transfer. Para passar pelos procedimentos ainda mais rápido, recomendamos fazer o check-in online."
+        "q": "Vou ter tempo suficiente no aeroporto?",
+        "a": "No nosso shuttle compartilhado, a chegada ao aeroporto normalmente é planejada para cerca de 75–90 minutos antes do seu voo. Os aeroportos de Kayseri e Nevsehir são menores que o Aeroporto de Istambul, e os procedimentos costumam levar menos tempo. Transportamos mais de 400 passageiros todos os dias e, até hoje, não recebemos nenhum relato de passageiros que tenham perdido o voo por causa do nosso serviço de transfer. Recomendamos fazer o check-in online para agilizar os procedimentos."
       },
       {
-        "q": "Quero chegar mais cedo ao aeroporto. É possível?",
-        "a": "Fale com a gente. Se tivermos um shuttle saindo para um voo anterior, podemos incluir você nele quando for possível. Se quiser sair em um horário exato escolhido por você, com um transfer privativo você mesmo define o horário de embarque."
+        "q": "Posso ir mais cedo para o aeroporto?",
+        "a": "Claro. Basta nos escrever pelo WhatsApp. Se tivermos um shuttle mais cedo com lugares disponíveis, podemos incluir você nele. Se quiser sair no horário que você escolher, pode reservar um transfer privativo."
       },
       {
         "q": "Como faço o check-in online?",
-        "a": "Você pode fazer no site ou no aplicativo da companhia aérea em que comprou a passagem."
+        "a": "Você pode fazer o check-in online no site ou no aplicativo da companhia aérea em que comprou a passagem. Recomendamos concluir antes de ser buscado no hotel."
+      },
+      {
+        "q": "Preciso estar pronto antes do horário de embarque?",
+        "a": "Sim. Pedimos que esteja pronto no saguão do hotel cerca de 10 minutos antes do horário de embarque informado."
+      },
+      {
+        "q": "O que faço se o shuttle atrasar?",
+        "a": "Basta nos escrever pelo WhatsApp. Vamos verificar a situação do seu shuttle e manter você informado."
       },
       {
         "q": "Posso cancelar meu transfer?",

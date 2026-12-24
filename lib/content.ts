@@ -3243,20 +3243,28 @@ const rawPages: SeoPage[] = [
     ],
     "faq": [
       {
-        "q": "What time will I be picked up for my Kayseri Airport flight?",
-        "a": "We send you your pickup time before your flight. It is usually about 3 hours before departure, but it depends on your flight and the other hotel stops on the shuttle."
+        "q": "What time will I be picked up from my hotel?",
+        "a": "On the shared shuttle, we usually pick you up from your hotel about 3 hours before your flight. This can vary depending on your flight and the shuttle route. We send you your exact pickup time on WhatsApp before your transfer. With a private transfer, you choose the pickup time."
       },
       {
-        "q": "Is 3 hours enough? What if I miss my flight?",
-        "a": "We usually drop you at the airport about 75–90 minutes before your flight. Because Kayseri and Nevsehir airports are small, this is enough time for check-in and security, which usually take only a few minutes, not hours as at big airports like Istanbul. We carry more than 400 passengers a day, and to date, we have not received any reports of passengers missing their flights due to our transfer service. To get through the airport even faster, we recommend checking in online."
+        "q": "Will I have enough time at the airport?",
+        "a": "On our shared shuttle, arrival at the airport is usually planned for about 75–90 minutes before your flight. Kayseri and Nevsehir airports are smaller than Istanbul Airport, and airport procedures usually take less time. We carry more than 400 passengers every day, and to date, we have not received any reports of passengers missing their flights due to our transfer service. We recommend checking in online to speed up your airport procedures."
       },
       {
-        "q": "I want to get to the airport earlier. Is that possible?",
-        "a": "Write to us. If we have a shuttle leaving for an earlier flight, we can add you to it when possible. If you want to leave at an exact time of your choice, book a private transfer and set the pickup time yourself."
+        "q": "Can I go to the airport earlier?",
+        "a": "Of course. Just write to us on WhatsApp. If we have an earlier shuttle with seats available, we can add you to it. If you want to leave at a time of your own choosing, you can book a private transfer."
       },
       {
         "q": "How do I check in online?",
-        "a": "You can check in on the website or app of the airline you bought your ticket from."
+        "a": "You can check in online on the website or mobile app of the airline you bought your ticket from. We recommend completing it before you are picked up from your hotel."
+      },
+      {
+        "q": "Do I need to be ready before the pickup time?",
+        "a": "Yes. Please be ready in the hotel lobby about 10 minutes before the pickup time we give you."
+      },
+      {
+        "q": "What should I do if the shuttle is late?",
+        "a": "Just write to us on WhatsApp. We will check the status of your shuttle and keep you informed."
       },
       {
         "q": "How much is a shuttle from Cavusin to Kayseri Airport?",

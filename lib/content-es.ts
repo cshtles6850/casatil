@@ -3432,20 +3432,28 @@ const rawEsPages: EsSeoPage[] = [
     ],
     "faq": [
       {
-        "q": "¿A qué hora me recogerán para mi vuelo desde Kayseri?",
-        "a": "Te enviamos la hora de recogida antes de tu vuelo. Normalmente es unas 3 horas antes de la salida, pero depende de tu vuelo y de las demás paradas en hoteles del shuttle."
+        "q": "¿A qué hora me recogerán en mi hotel?",
+        "a": "En el shuttle compartido, normalmente te recogemos en tu hotel unas 3 horas antes de tu vuelo. Este horario puede variar según tu vuelo y la ruta del shuttle. Te enviamos la hora exacta de recogida por WhatsApp antes del traslado. En un traslado privado, tú eliges la hora de recogida."
       },
       {
-        "q": "¿Son suficientes 3 horas? ¿Y si pierdo mi vuelo?",
-        "a": "Normalmente te dejamos en el aeropuerto unos 75–90 minutos antes de tu vuelo. Como los aeropuertos de Kayseri y Nevsehir son pequeños, este tiempo es suficiente para la facturación y el control de seguridad, que suelen durar solo unos minutos, no horas como en aeropuertos grandes como los de Estambul. Transportamos a más de 400 pasajeros al día y, hasta la fecha, no hemos recibido ningún aviso de pasajeros que hayan perdido su vuelo a causa de nuestro servicio de traslado. Para pasar los trámites aún más rápido, te recomendamos hacer el check-in online."
+        "q": "¿Tendré tiempo suficiente en el aeropuerto?",
+        "a": "En nuestro shuttle compartido, la llegada al aeropuerto suele planificarse unos 75–90 minutos antes de tu vuelo. Los aeropuertos de Kayseri y Nevsehir son más pequeños que el Aeropuerto de Estambul y los trámites suelen durar menos. Transportamos a más de 400 pasajeros cada día y, hasta la fecha, no hemos recibido ningún aviso de pasajeros que hayan perdido su vuelo a causa de nuestro servicio de traslado. Te recomendamos hacer el check-in online para agilizar los trámites."
       },
       {
-        "q": "Quiero llegar antes al aeropuerto. ¿Es posible?",
-        "a": "Escríbenos. Si tenemos un shuttle que sale para un vuelo anterior, podemos incluirte en él cuando sea posible. Si quieres salir a una hora exacta que elijas tú, con un traslado privado tú mismo fijas la hora de recogida."
+        "q": "¿Puedo ir al aeropuerto antes?",
+        "a": "Por supuesto. Solo tienes que escribirnos por WhatsApp. Si tenemos un shuttle anterior con plazas disponibles, podemos incluirte en él. Si quieres salir a la hora que tú elijas, puedes reservar un traslado privado."
       },
       {
         "q": "¿Cómo hago el check-in online?",
-        "a": "Puedes hacerlo en la web o la app de la aerolínea con la que compraste tu billete."
+        "a": "Puedes hacer el check-in online en la web o la app móvil de la aerolínea con la que compraste tu billete. Te recomendamos completarlo antes de que te recojamos en el hotel."
+      },
+      {
+        "q": "¿Tengo que estar listo antes de la hora de recogida?",
+        "a": "Sí. Te pedimos que estés listo en el vestíbulo del hotel unos 10 minutos antes de la hora de recogida que te indiquemos."
+      },
+      {
+        "q": "¿Qué hago si el shuttle se retrasa?",
+        "a": "Solo tienes que escribirnos por WhatsApp. Comprobaremos el estado de tu shuttle y te mantendremos informado."
       },
       {
         "q": "¿Puedo cancelar mi traslado?",
