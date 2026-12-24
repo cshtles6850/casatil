@@ -1,3 +1,4 @@
+import { pricePageLeadJa, pricePageComparisonIntroJa, pricePageAsrComparisonJa, pricePageComparisonExampleJa, pricePageNavBlocksJa, pricePageMixedVitoExampleJa, pricePageOneWayExampleJa, pricePageRoundTripExampleJa } from './airport-transfer-prices-ja';
 import { towns } from './site';
 import { resolvePriceTokensDeep } from './price-content';
 
@@ -1578,99 +1579,344 @@ const rawJaPages: JaSeoPage[] = [
   },
   {
     "slug": "airport-transfer-prices",
-    "title": "カッパドキア空港送迎料金 | シャトル・Vito・Sprinter",
-    "description": "カッパドキア空港送迎の現在料金を比較。カイセリ・ネヴシェヒルの乗合シャトル、Vito、Sprinter、片道・往復の料金体系を案内します。",
-    "twitterTitle": "カッパドキア空港送迎料金 | シャトル・Vito・Sprinter",
-    "twitterDescription": "カッパドキア空港送迎の現在料金を比較。カイセリ・ネヴシェヒルの乗合シャトル、Vito、Sprinter、片道・往復の料金体系を案内します。",
+    "title": "カッパドキア空港送迎料金｜乗合シャトル・Vito・Sprinter",
+    "description": "カッパドキアとカイセリ（ASR）・ネヴシェヒル（NAV）空港を結ぶ乗合シャトルとプライベート送迎の料金をご案内。片道・往復料金や人数別の合計金額を比較できます。",
+    "twitterTitle": "カッパドキア空港送迎料金｜乗合シャトル・Vito・Sprinter",
+    "twitterDescription": "カッパドキアとカイセリ（ASR）・ネヴシェヒル（NAV）空港を結ぶ乗合シャトルとプライベート送迎の料金をご案内。片道・往復料金や人数別の合計金額を比較できます。",
     "eyebrow": "明確な料金",
     "h1": "カッパドキア空港送迎料金",
-    "lead": "乗合シャトルはカイセリ（ASR）が1名片道{{PRICE:kayseri:shuttle}}、ネヴシェヒル（NAV）が1名片道{{PRICE:nevsehir:shuttle}}です。プライベート送迎も空港別・1台あたりの料金です。",
+    "lead": pricePageLeadJa(),
     "sections": [
       {
-        "heading": "乗合シャトル料金",
-        "paragraphs": [
-          "カイセリ空港（ASR）→ カッパドキアの対象ホテル：**1名片道{{PRICE:kayseri:shuttle}}**。ネヴシェヒル空港（NAV）→ 対象ホテル：**1名片道{{PRICE:nevsehir:shuttle}}**。ホテル→空港は同じ空港別片道料金が適用され、往復はカイセリ1名{{PRICE:kayseri:shuttle:roundTrip}}、ネヴシェヒル1名{{PRICE:nevsehir:shuttle:roundTrip}}です。詳しいルートは[[乗合シャトルページ|cappadocia-shuttle-transfer]]をご覧ください。"
+        "heading": "カッパドキア空港送迎の現在の料金",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "乗合シャトルは1名あたりの料金です。プライベート送迎は、車両の定員内であれば、乗車人数にかかわらず1台あたりの料金となります。"
+          }
         ]
       },
       {
-        "heading": "カイセリ空港のプライベート料金",
-        "paragraphs": [
-          "Mercedes Vito（最大5名）：**1台あたり片道{{PRICE:kayseri:vito}} / 往復{{PRICE:kayseri:vito:roundTrip}}**。Mercedes Sprinter（最大16名）：**1台あたり片道{{PRICE:kayseri:sprinter}} / 往復{{PRICE:kayseri:sprinter:roundTrip}}**。"
+        "heading": "人数別の料金比較：乗合シャトルとプライベート送迎",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonIntroJa()
+          },
+          {
+            "kind": "paragraph",
+            "text": "次の表では、グループ全員の片道合計料金を比較しています。"
+          },
+          {
+            "kind": "subheading",
+            "text": "カイセリ空港（ASR）：何名からプライベート送迎がお得ですか？"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageAsrComparisonJa()
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonExampleJa('kayseri',8)
+          },
+          {
+            "kind": "subheading",
+            "text": "ネヴシェヒル空港（NAV）：何名からプライベート送迎がお得ですか？"
+          },
+          ...pricePageNavBlocksJa(),
+          {
+            "kind": "subheading",
+            "text": "料金だけでなく、送迎方法の違いも比較しましょう"
+          },
+          {
+            "kind": "paragraph",
+            "text": "乗合シャトルでは、ほかの予約済みのお客様と同乗し、空港で待ち時間が発生したり、複数のホテルに立ち寄ったりする場合があります。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "プライベート送迎は、ご予約のグループ専用の車両です。ほかの予約のお客様を迎えたり降ろしたりするために、別のホテルへ立ち寄ることはありません。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "大人数のグループでも、最大16名まで乗合シャトルをお申し込みいただけます。プライベート送迎を選ぶ必要はありません。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "大型のスーツケースや通常より多くの荷物がある場合は、予約時にお知らせください。車両の定員だけでなく、荷物の量も考慮して手配内容を確認します。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "詳しくは、[[乗合シャトルとプライベート送迎の比較|cappadocia-shared-shuttle-vs-private-transfer]]をご覧ください。"
+          }
         ]
       },
       {
-        "heading": "ネヴシェヒル空港のプライベート料金",
-        "paragraphs": [
-          "Mercedes Vito（最大5名）：**1台あたり片道{{PRICE:nevsehir:vito}} / 1台あたり往復{{PRICE:nevsehir:vito:roundTrip}}**。Mercedes Sprinter（最大16名）：**1台あたり片道{{PRICE:nevsehir:sprinter}} / 1台あたり往復{{PRICE:nevsehir:sprinter:roundTrip}}**。車両の詳細やプライベート送迎が向いているケースは[[プライベート送迎ページ|private-airport-transfer-cappadocia]]をご確認ください。"
+        "heading": "片道・往復・異なる空港を利用する場合の料金",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "片道送迎"
+          },
+          {
+            "kind": "paragraph",
+            "text": "同じ送迎サービスであれば、空港からカッパドキアの対象ホテルへの送迎にも、ホテルから空港への送迎にも、空港ごとに定められた同じ片道料金が適用されます。"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageOneWayExampleJa()
+          },
+          {
+            "kind": "subheading",
+            "text": "同じ空港を利用する往復送迎"
+          },
+          {
+            "kind": "paragraph",
+            "text": "往路と復路で同じ空港・同じ送迎サービスをご利用の場合、往復料金は片道料金の2倍です。別途の往復割引はありません。"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageRoundTripExampleJa()
+          },
+          {
+            "kind": "subheading",
+            "text": "到着空港と出発空港が異なる場合"
+          },
+          {
+            "kind": "paragraph",
+            "text": "ネヴシェヒル空港（NAV）に到着し、カイセリ空港（ASR）から出発する旅程や、その逆の旅程にも対応可能です。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "この場合は、通常の往復予約とは異なり、各区間について、利用する空港と送迎サービスに応じた片道料金を個別に計算します。"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageMixedVitoExampleJa()
+          },
+          {
+            "kind": "paragraph",
+            "text": "到着便と出発便の両方の便名・日付、および宿泊施設の情報をWhatsAppでお知らせください。各区間の料金と空き状況を個別に確認し、WhatsAppで予約内容を確定します。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "詳しくは、[[カッパドキアの空港送迎案内|cappadocia-airport-transfer]]をご覧ください。"
+          }
         ]
       },
       {
-        "heading": "1名あたり料金と1台あたり料金",
-        "paragraphs": [
-          "乗合シャトルは1名あたりの料金なので、人数が増えると合計も増えます。プライベート送迎は、Vito最大5名・Sprinter最大16名という定員内で1台あたりの料金です。そのため、大人数では車両料金が高く見えてもSprinterの1名あたり費用が乗合シャトルを下回ることがあります。プライベート片道料金は空港別に管理しており、NAVはVito {{PRICE:nevsehir:vito}} / Sprinter {{PRICE:nevsehir:sprinter}}、ASRは{{PRICE:kayseri:vito}}/{{PRICE:kayseri:sprinter}}です。空港を選んだ後に合計を比較してください。"
+        "heading": "掲載料金が適用される宿泊エリア",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "掲載料金は、カッパドキアの以下の主な宿泊エリアに適用されます。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• ギョレメ（Göreme）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• ユルギュップ（Ürgüp）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• ウチヒサル（Uçhisar）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• アヴァノス（Avanos）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• チャウシン（Çavuşin）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• オルタヒサル（Ortahisar）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "これらの対象エリアでは、利用する空港と送迎サービスが同じであれば、町によって掲載料金が変わることはありません。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "車両が安全に進入・停車できる場合は、ホテルで直接お迎え・お送りいたします。洞窟ホテルや歴史地区の細い道など、車両でのアクセスが難しい場合は、最寄りの適切な場所をご利用いただきます。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Airbnbや個人アパートメントの住所では直接の送迎を行っていません。近隣の車両がアクセスできるホテルを乗車・降車場所としてご指定ください。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "対象エリア外の宿泊施設については、WhatsAppで個別にお問い合わせください。"
+          }
         ]
       },
       {
-        "heading": "人数別の合計例",
-        "paragraphs": [
-          "ネヴシェヒル発の乗合シャトルを例にすると、片道2名で合計{{PRICE:nevsehir:shuttle:x2}}、5名で{{PRICE:nevsehir:shuttle:x5}}、6名で{{PRICE:nevsehir:shuttle:x6}}です。ネヴシェヒル発Sprinterの1台{{PRICE:nevsehir:sprinter}}と比較してください。カイセリ発Vitoは{{PRICE:kayseri:vito}}ですが定員は5名なので6名では利用できません。見出し料金だけでなく、人数と車両定員を合わせて比較することが大切です。"
+        "heading": "お支払い・キャンセル・フライトの遅延",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "お支払い方法と利用できる通貨"
+          },
+          {
+            "kind": "paragraph",
+            "text": "料金はユーロ（EUR）で表示しています。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "お支払いはドライバーへの現金払いのみとなります。以下の通貨をご利用いただけます。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• ユーロ（EUR）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 米ドル（USD）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• トルコリラ（TRY）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 英ポンド（GBP）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "ユーロ以外の通貨でお支払いの場合は、支払い時点の為替レートが適用されます。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "事前のお支払いや予約金は必要ありません。クレジットカード、デビットカード、オンライン決済には対応していません。"
+          },
+          {
+            "kind": "subheading",
+            "text": "キャンセルについて"
+          },
+          {
+            "kind": "paragraph",
+            "text": "キャンセル料はかかりません。予定が変更になった場合は、可能であれば送迎予定時刻の24時間前までにWhatsAppでお知らせください。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "前払いがないため、キャンセル時の返金手続きも必要ありません。"
+          },
+          {
+            "kind": "subheading",
+            "text": "フライトの遅延・変更について"
+          },
+          {
+            "kind": "paragraph",
+            "text": "空港送迎の予約が確定すると、ご予約時にお知らせいただいた到着便の運航状況を確認します。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "その到着便が遅延した場合は、新しい到着時刻に合わせてお迎えを調整します。同じ到着便の遅延による追加の待機料金はかかりません。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "別の便への振り替え、便名の変更、欠航があった場合は、新しいフライト情報をWhatsAppでお知らせください。変更後の条件で送迎が可能か、改めて確認します。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "ホテルから空港への送迎では、出発便の情報と送迎の手配状況に基づいてお迎え時刻を決定し、事前にお知らせします。"
+          }
         ]
       },
       {
-        "heading": "支払い・通貨・予約情報",
-        "paragraphs": [
-          "料金はEURで表示し、支払いはドライバーへ現金で行います。支払い時点の為替レートによりTRY、USD、EUR、GBPの現金払いも可能です。往復は片道2回分で、別のパッケージ料金はありません。予約には便名、ホテル、乗客氏名が必要で、WhatsAppで内容を確認してから確定します。特にホテルへのアクセスが特殊な場合、到着と出発で空港が異なる場合、標準の乗合対象外に関する相談では、予約情報の確認が重要です。"
+        "heading": "カッパドキア空港送迎の予約方法",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "予約フォームで空港、送迎サービス、片道・往復、人数を選択してください。片道の場合は移動方向も指定し、合計料金をご確認ください。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "お申し込みには以下の情報が必要です。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 乗客全員の氏名"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 利用日と正確な便名"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• ホテルまたは宿泊施設の正式名称（アルファベット表記）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 連絡可能なWhatsApp番号"
+          },
+          {
+            "kind": "paragraph",
+            "text": "予約フォームの送信は、予約リクエストとなります。フォームを送信しただけでは予約は確定しません。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "担当者が予約内容と空き状況を確認し、WhatsAppで予約確定メッセージをお送りします。そのメッセージを受け取った時点で予約が確定します。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "空港に到着したら、預け入れた荷物を受け取った後、ターミナルの出口へお進みください。ドライバーまたは担当者が、ご予約時のお名前を記載したネームボードを持ってお待ちしています。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "各サービスの詳細については、以下のページをご覧ください。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• [[カッパドキア乗合空港シャトル|cappadocia-shuttle-transfer]]"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• [[カッパドキア・プライベート空港送迎|private-airport-transfer-cappadocia]]"
+          }
         ]
       }
     ],
     "faq": [
       {
-        "q": "送迎をキャンセルできますか？",
-        "a": "キャンセルは無料です。可能であれば24時間前までにお知らせください。前払いがないため、返金手続きは不要です。"
+        "q": "プライベート送迎の料金は1名あたりですか？",
+        "a": "いいえ。プライベート送迎は車両1台あたりの料金です。Mercedes Vitoは最大5名、Mercedes Sprinterは最大16名まで乗車できます。"
       },
       {
-        "q": "カッパドキア空港シャトルはいくらですか？",
-        "a": "現在はカイセリが1名片道{{PRICE:kayseri:shuttle}}、ネヴシェヒルが1名片道{{PRICE:nevsehir:shuttle}}です。"
+        "q": "6名でMercedes Vitoを利用できますか？",
+        "a": "いいえ。Mercedes Vitoの定員は最大5名です。6名の場合は、プライベートSprinterと乗合シャトル6名分の合計料金を比較してください。"
       },
       {
-        "q": "乗合シャトルの往復はいくらですか？",
-        "a": "往復はカイセリが1名{{PRICE:kayseri:shuttle:roundTrip}}、ネヴシェヒルが1名{{PRICE:nevsehir:shuttle:roundTrip}}です。"
+        "q": "大人数でも乗合シャトルを予約できますか？",
+        "a": "はい。最大16名までのグループでも乗合シャトルをお申し込みいただけます。人数によってはプライベート送迎のほうが合計料金が安くなる場合がありますが、どちらをお選びいただいても構いません。実際の空き状況は予約時に確認します。"
       },
       {
-        "q": "カイセリ空港のVitoはいくらですか？",
-        "a": "1台あたり片道{{PRICE:kayseri:vito}}、往復{{PRICE:kayseri:vito:roundTrip}}です。"
+        "q": "深夜の到着便や早朝の出発便でも送迎を利用できますか？",
+        "a": "はい。乗合シャトルとプライベート送迎のどちらもお申し込みいただけます。空港送迎サービスは年間を通して運行しており、実際のフライト情報に基づいて送迎を計画します。ご利用の日時とフライトに合わせて空き状況を確認します。"
       },
       {
-        "q": "カイセリ空港のSprinterはいくらですか？",
-        "a": "1台あたり片道{{PRICE:kayseri:sprinter}}、往復{{PRICE:kayseri:sprinter:roundTrip}}です。"
+        "q": "到着便が遅延した場合、追加料金はかかりますか？",
+        "a": "いいえ。確定した送迎予約でお知らせいただいた到着便が遅延しても、追加の待機料金はかかりません。更新された到着時刻に合わせてお迎えを調整します。別の便への変更や欠航の場合は、新しいフライト情報をWhatsAppでお知らせください。改めて対応可能か確認します。"
       },
       {
-        "q": "ネヴシェヒル空港のVitoはいくらですか？",
-        "a": "1台あたり片道{{PRICE:nevsehir:vito}}、往復{{PRICE:nevsehir:vito:roundTrip}}です。"
+        "q": "深夜0時を過ぎて到着する場合、到着日はどの日付を入力すればよいですか？",
+        "a": "航空券に記載された現地時間での到着日を選択してください。例えば、月曜日の深夜から火曜日に日付が変わり、火曜日の午前0時30分に到着する場合は、火曜日を到着日として入力してください。"
       },
       {
-        "q": "ネヴシェヒル空港のSprinterはいくらですか？",
-        "a": "1台あたり片道{{PRICE:nevsehir:sprinter}}、往復{{PRICE:nevsehir:sprinter:roundTrip}}です。"
+        "q": "ネヴシェヒル空港に到着し、カイセリ空港から出発する場合も予約できますか？",
+        "a": "はい。各区間の料金は、利用する空港と送迎サービスに応じて個別に計算します。両方の便名・日付と宿泊施設の情報をWhatsAppでお知らせください。それぞれの区間について空き状況と予約内容を確認します。通常の往復予約と同じ料金になるとは限りません。"
       },
       {
-        "q": "プライベート料金は1名あたりですか？",
-        "a": "いいえ。表示定員内で1台あたりの料金です。"
-      },
-      {
-        "q": "ギョレメとユルギュップで料金は変わりますか？",
-        "a": "対象となる中心エリアでは、掲載しているプライベート料金は空港ごとの同一料金です。"
-      },
-      {
-        "q": "TRY、USD、EUR、GBPで支払えますか？",
-        "a": "支払い時点の為替レートにより、TRY、USD、EUR、GBPの現金払いも可能です。"
-      },
-      {
-        "q": "往復割引はありますか？",
-        "a": "別の往復割引はなく、往復は片道料金のちょうど2倍です。"
-      },
-      {
-        "q": "予約はいつ確定しますか？",
-        "a": "予約情報をWhatsAppで確認した後に確定します。"
+        "q": "予約のキャンセルに料金はかかりますか？",
+        "a": "いいえ。キャンセルは無料です。可能であれば送迎予定時刻の24時間前までにWhatsAppでお知らせください。前払いがないため、返金手続きは必要ありません。"
       }
     ],
     "related": [
