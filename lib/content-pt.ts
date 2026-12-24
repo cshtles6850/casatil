@@ -3506,7 +3506,7 @@ const rawPtPages: PtSeoPage[] = [
     "faq": [
       {
         "q": "A que horas será meu embarque para o voo de Kayseri?",
-        "a": "Planejamos o horário de embarque com tempo suficiente para chegar ao aeroporto e realizar os procedimentos de partida. No conjunto das nossas operações de reservas de transfers, atendemos em média mais de 400 passageiros por dia. Até hoje, não recebemos nenhum relato de passageiros que tenham perdido o voo por causa do nosso serviço de transfer."
+        "a": "Enviamos o horário de embarque antes do seu voo. Normalmente é cerca de 3 horas antes da partida, mas não é um horário fixo, porque depende do seu voo e das outras paradas em hotéis do shuttle compartilhado. Os aeroportos de Kayseri e Nevsehir são pequenos, então o check-in e a inspeção de segurança costumam levar apenas alguns minutos, e não horas como em grandes aeroportos como os de Istambul. Não é preciso chegar ao aeroporto com muitas horas de antecedência. Transportamos mais de 400 passageiros por dia. Até hoje, não recebemos nenhum relato de passageiros que tenham perdido o voo por causa do nosso serviço de transfer."
       },
       {
         "q": "Posso cancelar meu transfer?",
