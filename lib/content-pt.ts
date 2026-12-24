@@ -3506,7 +3506,19 @@ const rawPtPages: PtSeoPage[] = [
     "faq": [
       {
         "q": "A que horas será meu embarque para o voo de Kayseri?",
-        "a": "Enviamos o horário de embarque antes do seu voo. Normalmente é cerca de 3 horas antes da partida, mas não é um horário fixo, porque depende do seu voo e das outras paradas em hotéis do shuttle compartilhado. Os aeroportos de Kayseri e Nevsehir são pequenos, então o check-in e a inspeção de segurança costumam levar apenas alguns minutos, e não horas como em grandes aeroportos como os de Istambul. Não é preciso chegar ao aeroporto com muitas horas de antecedência. Transportamos mais de 400 passageiros por dia. Até hoje, não recebemos nenhum relato de passageiros que tenham perdido o voo por causa do nosso serviço de transfer."
+        "a": "Enviamos o horário de embarque antes do seu voo. Normalmente é cerca de 3 horas antes da partida, mas depende do seu voo e das outras paradas em hotéis do shuttle."
+      },
+      {
+        "q": "3 horas são suficientes? E se eu perder o voo?",
+        "a": "Os aeroportos de Kayseri e Nevsehir são pequenos, então o check-in e a inspeção de segurança costumam levar apenas alguns minutos, e não horas como em grandes aeroportos como os de Istambul. Transportamos mais de 400 passageiros por dia e, até hoje, não recebemos nenhum relato de passageiros que tenham perdido o voo por causa do nosso serviço de transfer. Para passar pelos procedimentos ainda mais rápido, recomendamos fazer o check-in online."
+      },
+      {
+        "q": "Quero chegar mais cedo ao aeroporto. É possível?",
+        "a": "Fale com a gente. Se tivermos um shuttle saindo para um voo anterior, podemos incluir você nele quando for possível. Se quiser sair em um horário exato escolhido por você, com um transfer privativo você mesmo define o horário de embarque."
+      },
+      {
+        "q": "Como faço o check-in online?",
+        "a": "Você pode fazer no site ou no aplicativo da companhia aérea em que comprou a passagem."
       },
       {
         "q": "Posso cancelar meu transfer?",

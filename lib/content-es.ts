@@ -3433,7 +3433,19 @@ const rawEsPages: EsSeoPage[] = [
     "faq": [
       {
         "q": "¿A qué hora me recogerán para mi vuelo desde Kayseri?",
-        "a": "Te enviamos la hora de recogida antes de tu vuelo. Normalmente es unas 3 horas antes de la salida, pero no es una hora fija, porque depende de tu vuelo y de las demás paradas en hoteles del shuttle compartido. Los aeropuertos de Kayseri y Nevsehir son pequeños, así que la facturación y el control de seguridad suelen durar solo unos minutos, no horas como en aeropuertos grandes como los de Estambul. No hace falta estar en el aeropuerto con muchas horas de antelación. Transportamos a más de 400 pasajeros al día. Hasta la fecha, no hemos recibido ningún aviso de pasajeros que hayan perdido su vuelo a causa de nuestro servicio de traslado."
+        "a": "Te enviamos la hora de recogida antes de tu vuelo. Normalmente es unas 3 horas antes de la salida, pero depende de tu vuelo y de las demás paradas en hoteles del shuttle."
+      },
+      {
+        "q": "¿Son suficientes 3 horas? ¿Y si pierdo mi vuelo?",
+        "a": "Los aeropuertos de Kayseri y Nevsehir son pequeños, así que la facturación y el control de seguridad suelen durar solo unos minutos, no horas como en aeropuertos grandes como los de Estambul. Transportamos a más de 400 pasajeros al día y, hasta la fecha, no hemos recibido ningún aviso de pasajeros que hayan perdido su vuelo a causa de nuestro servicio de traslado. Para pasar los trámites aún más rápido, te recomendamos hacer el check-in online."
+      },
+      {
+        "q": "Quiero llegar antes al aeropuerto. ¿Es posible?",
+        "a": "Escríbenos. Si tenemos un shuttle que sale para un vuelo anterior, podemos incluirte en él cuando sea posible. Si quieres salir a una hora exacta que elijas tú, con un traslado privado tú mismo fijas la hora de recogida."
+      },
+      {
+        "q": "¿Cómo hago el check-in online?",
+        "a": "Puedes hacerlo en la web o la app de la aerolínea con la que compraste tu billete."
       },
       {
         "q": "¿Puedo cancelar mi traslado?",
