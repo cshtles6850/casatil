@@ -1,3 +1,4 @@
+import { pricePageLeadKo, pricePageComparisonKo, pricePageComparisonExampleKo, pricePageNavBlocksKo, pricePageMixedVitoExampleKo } from './airport-transfer-prices-ko';
 import { towns } from './site';
 import { resolvePriceTokensDeep } from './price-content';
 
@@ -1587,99 +1588,352 @@ const rawKoPages: KoSeoPage[] = [
   },
   {
     "slug": "airport-transfer-prices",
-    "title": "카파도키아 공항 픽업·샌딩 요금 | 셔틀·Vito·Sprinter",
-    "description": "카파도키아 공항 픽업의 현재 요금을 비교하세요. 카이세리·네브셰히르 합승 셔틀과 프라이빗 Vito/Sprinter, 편도·왕복 요금 체계를 안내합니다.",
-    "twitterTitle": "카파도키아 공항 픽업·샌딩 요금 | 셔틀·Vito·Sprinter",
-    "twitterDescription": "카파도키아 공항 픽업의 현재 요금을 비교하세요. 카이세리·네브셰히르 합승 셔틀과 프라이빗 Vito/Sprinter, 편도·왕복 요금 체계를 안내합니다.",
+    "title": "카파도키아 공항 픽업·샌딩 요금 | 합승 셔틀·Vito·Sprinter",
+    "description": "카파도키아와 카이세리(ASR)·네브셰히르(NAV) 공항을 오가는 합승 셔틀 및 프라이빗 픽업·샌딩 요금을 확인하세요. 인원별 비용과 편도·왕복 요금을 비교할 수 있습니다.",
+    "twitterTitle": "카파도키아 공항 픽업·샌딩 요금 | 합승 셔틀·Vito·Sprinter",
+    "twitterDescription": "카파도키아와 카이세리(ASR)·네브셰히르(NAV) 공항을 오가는 합승 셔틀 및 프라이빗 픽업·샌딩 요금을 확인하세요. 인원별 비용과 편도·왕복 요금을 비교할 수 있습니다.",
     "eyebrow": "명확한 요금",
     "h1": "카파도키아 공항 픽업·샌딩 요금",
-    "lead": "합승 셔틀은 카이세리(ASR) 1인 편도 {{PRICE:kayseri:shuttle}}, 네브셰히르(NAV) 1인 편도 {{PRICE:nevsehir:shuttle}}입니다. 프라이빗 픽업도 차량당 요금을 공항별로 따로 관리합니다.",
+    "lead": pricePageLeadKo(),
     "sections": [
       {
-        "heading": "합승 셔틀 요금",
-        "paragraphs": [
-          "카이세리 공항(ASR) → 카파도키아 서비스 지역 호텔: **1인 편도 {{PRICE:kayseri:shuttle}}**. 네브셰히르 공항(NAV) → 서비스 지역 호텔: **1인 편도 {{PRICE:nevsehir:shuttle}}**. 호텔 → 공항은 해당 공항의 같은 편도 요금이 적용되며, 왕복은 카이세리 1인 {{PRICE:kayseri:shuttle:roundTrip}}, 네브셰히르 1인 {{PRICE:nevsehir:shuttle:roundTrip}}입니다. 자세한 내용은 [[합승 셔틀 페이지|cappadocia-shuttle-transfer]]에서 확인하세요."
+        "heading": "카이세리·네브셰히르 공항 이동 요금표",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "공항 이동 요금은 이용 공항, 서비스 종류, 승객 수, 편도 또는 왕복 여부에 따라 결정됩니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "합승 셔틀은 승객 1명당 요금이 적용되며, 프라이빗 Vito와 Sprinter는 차량의 최대 정원 내에서 차량 1대 기준으로 요금이 적용됩니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "위 왕복 요금은 도착과 출발 시 동일한 공항을 이용하는 경우에 적용됩니다. 호텔에서 공항으로 이동하는 샌딩 서비스에도 해당 공항의 동일한 편도 요금이 적용됩니다."
+          }
         ]
       },
       {
-        "heading": "카이세리 공항 프라이빗 요금",
-        "paragraphs": [
-          "Mercedes Vito, 최대 5명: **차량 1대 기준 편도 {{PRICE:kayseri:vito}} / 왕복 {{PRICE:kayseri:vito:roundTrip}}**. Mercedes Sprinter, 최대 16명: **차량 1대 기준 편도 {{PRICE:kayseri:sprinter}} / 왕복 {{PRICE:kayseri:sprinter:roundTrip}}**."
+        "heading": "몇 명부터 프라이빗 차량이 더 저렴할까요?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "공항 이동 비용을 비교할 때는 1인당 표시 요금뿐 아니라 일행 전체가 지불하는 총금액을 확인하는 것이 좋습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "혼자 여행하거나 두 명 또는 소규모 인원이 함께 이동할 때는 합승 셔틀이 일반적으로 더 경제적입니다. 하지만 동행 인원이 많아지면 Sprinter 전용 차량 한 대를 예약하는 것이 합승 셔틀 여러 좌석을 예약하는 것보다 저렴할 수 있습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "다음 표는 전체 일행의 편도 이동 비용을 비교한 예시입니다."
+          },
+          {
+            "kind": "subheading",
+            "text": "카이세리 공항(ASR)을 이용하는 경우"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonKo('kayseri').join(' ')
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonExampleKo('kayseri',8)
+          },
+          {
+            "kind": "subheading",
+            "text": "네브셰히르 공항(NAV)을 이용하는 경우"
+          },
+          ...pricePageNavBlocksKo(),
+          {
+            "kind": "subheading",
+            "text": "요금 외에 고려해야 할 이동 방식의 차이"
+          },
+          {
+            "kind": "paragraph",
+            "text": "합승 셔틀은 다른 예약 승객과 차량을 함께 이용합니다. 공항에서 다른 승객의 도착을 기다리거나 이동 중 여러 호텔에 정차할 수 있습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "프라이빗 Vito 또는 Sprinter는 예약한 일행만을 위한 전용 차량입니다. 다른 예약 승객을 태우거나 내려주기 위한 추가 호텔 정차가 없습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "크기가 큰 여행 가방이나 부피가 큰 짐을 가지고 이동하는 경우에는 차량 이용에 적합한지 확인할 수 있도록 예약 시 미리 알려 주세요."
+          },
+          {
+            "kind": "paragraph",
+            "text": "동행 인원이 많더라도 반드시 프라이빗 차량을 선택할 필요는 없습니다. 여행 예산과 원하는 이동 방식에 맞춰 합승 셔틀 또는 전용 차량을 선택하실 수 있습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "두 서비스의 자세한 차이는 [[카파도키아 합승 셔틀과 프라이빗 공항 이동 비교|cappadocia-shared-shuttle-vs-private-transfer]]에서 확인하세요."
+          }
         ]
       },
       {
-        "heading": "네브셰히르 공항 프라이빗 요금",
-        "paragraphs": [
-          "Mercedes Vito, 최대 5명: **차량 1대 기준 편도 {{PRICE:nevsehir:vito}} / 왕복 {{PRICE:nevsehir:vito:roundTrip}}**. Mercedes Sprinter, 최대 16명: **차량 1대 기준 편도 {{PRICE:nevsehir:sprinter}} / 왕복 {{PRICE:nevsehir:sprinter:roundTrip}}**. 차량과 합승 셔틀 대비 장점을 확인하려면 [[프라이빗 공항 픽업|private-airport-transfer-cappadocia]]을 참고하세요."
+        "heading": "편도·왕복 및 서로 다른 공항 이용 시 요금",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "편도 공항 픽업·샌딩"
+          },
+          {
+            "kind": "paragraph",
+            "text": "편도 요금은 카이세리 또는 네브셰히르 공항에서 카파도키아 숙소로 이동하는 픽업과 숙소에서 선택한 공항으로 돌아가는 샌딩 모두에 적용됩니다."
+          },
+          {
+            "kind": "subheading",
+            "text": "동일한 공항을 이용하는 왕복 이동"
+          },
+          {
+            "kind": "paragraph",
+            "text": "도착과 출발 시 동일한 공항을 이용하고 같은 종류의 이동 서비스를 선택하면 왕복 요금은 해당 편도 요금의 정확히 두 배입니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "별도의 왕복 할인은 적용되지 않습니다."
+          },
+          {
+            "kind": "subheading",
+            "text": "도착 공항과 출발 공항이 다른 경우"
+          },
+          {
+            "kind": "paragraph",
+            "text": "카파도키아에 도착할 때와 떠날 때 반드시 같은 공항을 이용해야 하는 것은 아닙니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "네브셰히르 공항으로 도착하여 카이세리 공항에서 출발하거나, 반대 방향으로 여행하는 것도 가능합니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "서로 다른 공항을 이용하는 경우 각 이동 구간의 공항과 선택한 서비스에 따라 요금을 별도로 계산합니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageMixedVitoExampleKo()
+          },
+          {
+            "kind": "paragraph",
+            "text": "예약 양식에 표시되는 일반 왕복 요금은 동일한 공항을 이용하는 여정을 기준으로 계산됩니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "서로 다른 공항을 이용하는 경우 두 항공편의 번호와 이용 날짜, 숙소 정보를 WhatsApp으로 보내 주세요. 각 이동 구간의 이용 가능 여부와 예약 내용을 별도로 확인해야 합니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "자세한 내용은 [[카파도키아 공항 픽업·샌딩 안내|cappadocia-airport-transfer]]를 참고하세요."
+          }
         ]
       },
       {
-        "heading": "1인 요금과 차량당 요금의 차이",
-        "paragraphs": [
-          "합승 셔틀은 1인당 요금이라 승객 수가 늘면 총액도 증가합니다. 프라이빗 픽업은 선택한 차량 정원 안에서 차량당 요금입니다. Vito는 최대 5명, Sprinter는 최대 16명입니다. 따라서 큰 그룹은 처음 보기에는 차량 요금이 높아도 1인당 비용이 합승 셔틀보다 낮을 수 있습니다. 또한 프라이빗 편도 요금은 하나가 아닙니다. NAV는 Vito {{PRICE:nevsehir:vito}}, Sprinter {{PRICE:nevsehir:sprinter}}이고 ASR은 Vito {{PRICE:kayseri:vito}}, Sprinter {{PRICE:kayseri:sprinter}}입니다. 공항을 선택한 뒤 총액을 확인하세요."
+        "heading": "안내된 요금이 적용되는 카파도키아 숙소 지역",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "표준 공항 이동 요금은 다음 여섯 지역의 서비스 대상 숙소에 적용됩니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 괴레메 (Göreme)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 위르귀프 (Ürgüp)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 우치히사르 (Uçhisar)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 아바노스 (Avanos)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 오르타히사르 (Ortahisar)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 차우신 (Çavuşin)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "이 여섯 지역에서는 호텔이 위치한 마을에 따라 해당 공항의 표준 요금이 달라지지 않습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "차량 진입과 정차가 가능한 경우 호텔에서 직접 픽업하거나 하차할 수 있습니다. 좁은 골목이나 숙소 입구의 도로 조건으로 차량 접근이 어려운 경우에는 가까운 곳에 있는 적절한 픽업 또는 하차 장소를 이용합니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Airbnb 또는 개인 아파트에 숙박하는 경우 예약 양식의 안내에 따라 근처의 적절한 호텔을 만남 장소로 선택해 주세요. Airbnb나 개인 아파트 주소에서 직접 승객을 태우거나 내려드리는 서비스는 제공하지 않습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "기본 서비스 지역을 벗어나는 요청은 WhatsApp을 통해 별도로 확인해야 합니다."
+          }
         ]
       },
       {
-        "heading": "그룹 인원별 총액 예시",
-        "paragraphs": [
-          "네브셰히르 합승 셔틀을 예로 들면 편도 2명은 총 {{PRICE:nevsehir:shuttle:x2}}, 5명은 {{PRICE:nevsehir:shuttle:x5}}, 6명은 {{PRICE:nevsehir:shuttle:x6}}입니다. 네브셰히르 Sprinter의 차량당 {{PRICE:nevsehir:sprinter}}와 함께 비교하세요. 카이세리 Vito는 {{PRICE:kayseri:vito}}이지만 최대 5명이라 6명 그룹에는 맞지 않습니다. 표시된 가격만 보지 말고 인원과 차량 정원을 함께 비교하세요."
+        "heading": "결제 방법, 무료 취소 및 항공편 지연 안내",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "요금은 어떻게 결제하나요?"
+          },
+          {
+            "kind": "paragraph",
+            "text": "모든 요금은 유로(EUR)로 표시되며, 결제는 기사님께 현금으로만 가능합니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "다음 네 가지 통화의 현금을 사용할 수 있습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 유로 (EUR)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 미국 달러 (USD)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 튀르키예 리라 (TRY)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 영국 파운드 (GBP)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "유로 이외의 통화로 결제하는 경우 결제 시점에 적용되는 환율을 기준으로 계산합니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "예약 시 선결제나 예약금은 필요하지 않습니다. 신용카드, 체크카드 및 온라인 결제는 지원하지 않습니다."
+          },
+          {
+            "kind": "subheading",
+            "text": "무료 예약 취소"
+          },
+          {
+            "kind": "paragraph",
+            "text": "여행 일정이 변경된 경우 공항 이동 예약을 무료로 취소하실 수 있습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "가능하면 최소 24시간 전에 알려 주세요."
+          },
+          {
+            "kind": "paragraph",
+            "text": "선결제가 필요하지 않으므로 취소 시 환불해야 할 선결제 금액도 없습니다."
+          },
+          {
+            "kind": "subheading",
+            "text": "도착 항공편이 지연되거나 변경되는 경우"
+          },
+          {
+            "kind": "paragraph",
+            "text": "공항 이동 예약이 확정되면 고객님의 도착 항공편 운항 상황을 확인합니다. 동일한 항공편이 지연되면 변경된 도착 시간에 맞춰 픽업을 조정하며, 추가 대기 요금은 부과하지 않습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "항공편 번호가 바뀌거나 다른 항공편으로 재배정되거나 기존 항공편이 취소된 경우에는 새로운 항공편 정보를 WhatsApp으로 보내 주세요. 변경된 일정에 맞는 차량 이용 가능 여부를 다시 확인해야 합니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "호텔에서 공항으로 돌아가는 샌딩 서비스의 픽업 시간은 출발 항공편 정보와 차량 운행 계획에 따라 정해집니다. 확정된 호텔 픽업 시간은 출발 전에 별도로 안내해 드립니다."
+          }
         ]
       },
       {
-        "heading": "결제, 통화와 예약 정보",
-        "paragraphs": [
-          "요금은 EUR로 표시하며 기사에게 현금으로 결제합니다. 결제 시점의 환율로 TRY, USD, EUR 또는 GBP 현금 결제도 가능합니다. 왕복은 패키지 할인 없이 편도 요금 두 번의 합계입니다. 예약에는 항공편 번호, 호텔, 승객 이름가 필요하며 WhatsApp으로 정보를 확인한 뒤 예약이 확정됩니다. 호텔 접근이 특이하거나 서로 다른 공항을 이용하는 경우, 또는 합승 셔틀의 기본 서비스 범위를 벗어난 요청에서는 특히 정확한 정보가 중요합니다."
+        "heading": "카파도키아 공항 이동 예약 방법",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "예약 양식에서 이용 공항, 여정 종류, 이동 서비스와 승객 수를 선택하면 해당 여정의 총요금을 확인할 수 있습니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "예약 전에 다음 정보를 준비해 주세요."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 모든 승객의 성명"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 이동 날짜와 항공편 번호"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 호텔 또는 숙소의 정확한 명칭"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 연락 가능한 WhatsApp 번호"
+          },
+          {
+            "kind": "paragraph",
+            "text": "예약 양식을 제출하는 것은 예약 신청 단계이며, 자동으로 예약이 확정되는 것은 아닙니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "담당자가 여행 정보를 확인한 뒤 고객님께서 WhatsApp으로 예약 확정 메시지를 받으면 예약이 확정됩니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "공항에 도착하시면 수하물을 찾은 뒤 터미널 출구로 이동해 주세요. 예약 시 등록한 승객의 이름이 적힌 피켓을 든 기사님 또는 담당 직원이 그곳에서 만나드립니다."
+          },
+          {
+            "kind": "paragraph",
+            "text": "서비스에 관한 자세한 내용은 [[카파도키아 합승 공항 셔틀|cappadocia-shuttle-transfer]]과 [[카파도키아 프라이빗 공항 픽업·샌딩|private-airport-transfer-cappadocia]] 페이지에서 확인할 수 있습니다."
+          }
         ]
       }
     ],
     "faq": [
       {
-        "q": "픽업 예약을 취소할 수 있나요?",
-        "a": "취소는 무료입니다. 가능하면 최소 24시간 전에 알려 주세요. 선결제가 없으므로 환불 절차도 없습니다."
+        "q": "프라이빗 차량 요금은 1인당인가요, 차량 1대 기준인가요?",
+        "a": "Mercedes Vito와 Sprinter는 안내된 최대 승객 정원 내에서 차량 1대 기준으로 요금이 적용됩니다. 합승 셔틀은 승객 1명당 요금이 적용됩니다."
       },
       {
-        "q": "카파도키아 공항 셔틀은 얼마인가요?",
-        "a": "현재 카이세리는 1인 편도 {{PRICE:kayseri:shuttle}}, 네브셰히르는 1인 편도 {{PRICE:nevsehir:shuttle}}입니다."
+        "q": "6명이 함께 여행하면 Vito 한 대를 예약할 수 있나요?",
+        "a": "아니요. Mercedes Vito는 최대 5명까지 이용할 수 있습니다. 6명 이상인 경우 최대 16명이 이용할 수 있는 프라이빗 Sprinter를 선택하거나 합승 셔틀을 신청할 수 있습니다."
       },
       {
-        "q": "왕복 셔틀은 얼마인가요?",
-        "a": "왕복은 카이세리 1인 {{PRICE:kayseri:shuttle:roundTrip}}, 네브셰히르 1인 {{PRICE:nevsehir:shuttle:roundTrip}}입니다."
+        "q": "인원이 많은 그룹도 합승 셔틀을 예약할 수 있나요?",
+        "a": "네. 최대 16명까지 합승 셔틀 예약을 신청할 수 있습니다. 인원이 많으면 프라이빗 차량의 총요금이 더 저렴할 수 있지만 서비스 선택은 고객님의 자유입니다."
       },
       {
-        "q": "카이세리 Vito는 얼마인가요?",
-        "a": "차량 1대 기준 편도 {{PRICE:kayseri:vito}}, 왕복 {{PRICE:kayseri:vito:roundTrip}}입니다."
+        "q": "늦은 밤에 도착하거나 이른 아침에 출발해도 공항 이동 서비스를 이용할 수 있나요?",
+        "a": "네, 합승 셔틀과 프라이빗 차량 모두 신청하실 수 있습니다. 공항 이동 서비스는 연중 운영되며, 실제 항공편 정보를 기준으로 픽업 또는 샌딩을 계획하고 해당 시간대의 이용 가능 여부를 확인해 드립니다."
       },
       {
-        "q": "카이세리 Sprinter는 얼마인가요?",
-        "a": "차량 1대 기준 편도 {{PRICE:kayseri:sprinter}}, 왕복 {{PRICE:kayseri:sprinter:roundTrip}}입니다."
+        "q": "도착 항공편이 지연되면 추가 비용이 발생하나요?",
+        "a": "아니요. 확정된 공항 이동 예약에 등록된 동일한 도착 항공편이 지연되는 경우 추가 대기 요금은 부과되지 않습니다. 다른 항공편으로 변경되거나 항공편 번호가 바뀌면 새로운 정보를 WhatsApp으로 보내 주셔야 이용 가능 여부를 다시 확인할 수 있습니다."
       },
       {
-        "q": "네브셰히르 Vito는 얼마인가요?",
-        "a": "차량 1대 기준 편도 {{PRICE:nevsehir:vito}}, 왕복 {{PRICE:nevsehir:vito:roundTrip}}입니다."
+        "q": "항공편이 자정을 지나 도착하면 어느 날짜를 입력해야 하나요?",
+        "a": "항공권에 표시된 현지 도착 날짜를 입력해 주세요. 예를 들어 월요일 밤에 출발하여 화요일 새벽에 도착하는 항공편이라면 도착 날짜는 화요일로 선택해야 합니다."
       },
       {
-        "q": "네브셰히르 Sprinter는 얼마인가요?",
-        "a": "차량 1대 기준 편도 {{PRICE:nevsehir:sprinter}}, 왕복 {{PRICE:nevsehir:sprinter:roundTrip}}입니다."
+        "q": "네브셰히르 공항으로 도착하고 카이세리 공항에서 출발할 수 있나요?",
+        "a": "네. 각 구간의 요금은 해당 공항과 선택한 서비스에 따라 별도로 계산됩니다. 두 항공편의 정보를 WhatsApp으로 보내 주시면 이용 가능 여부와 총요금을 확인할 수 있습니다."
       },
       {
-        "q": "프라이빗 요금도 1인당인가요?",
-        "a": "아니요. 안내된 정원 안에서 차량 1대 기준 요금입니다."
-      },
-      {
-        "q": "괴레메와 위르귀프의 프라이빗 요금이 다른가요?",
-        "a": "서비스 지역의 중심 마을에서는 공항별로 게시된 프라이빗 요금이 동일합니다."
-      },
-      {
-        "q": "TRY, USD, EUR 또는 GBP로 결제할 수 있나요?",
-        "a": "네. 결제 시점의 환율로 TRY, USD, EUR 또는 GBP 현금 결제를 협의할 수 있습니다."
-      },
-      {
-        "q": "왕복 할인이 있나요?",
-        "a": "별도의 왕복 할인은 없으며 정확히 편도 요금의 두 배입니다."
-      },
-      {
-        "q": "예약은 언제 확정되나요?",
-        "a": "예약 정보가 WhatsApp으로 확인된 뒤 확정됩니다."
+        "q": "공항 이동 예약을 무료로 취소할 수 있나요?",
+        "a": "네. 취소는 무료입니다. 가능하면 최소 24시간 전에 알려 주세요. 선결제가 필요하지 않으므로 환불해야 할 선결제 금액도 없습니다."
       }
     ],
     "related": [
