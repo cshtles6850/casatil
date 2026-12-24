@@ -8,8 +8,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { MobileBookingCta } from '@/components/MobileBookingCta';
 import { MeetingSteps } from '@/components/MeetingSteps';
 import { RichText } from '@/components/RichText';
+import { CurrentAirportPriceTable, AirportGroupPriceTable } from '@/components/EnglishAirportPriceTables';
 import { airports, SITE, towns } from '@/lib/site';
-import { pageBySlug, pages, prettySlug, type SeoPage } from '@/lib/content';
+import { pageBySlug, pages, prettySlug, type SeoPage, type ContentSection } from '@/lib/content';
 import { guideInlineBookingSectionCount, pageHasBookingForm, pageUsesGuideInlineBooking, pageShowsBookingInfoChecklist } from '@/lib/booking-visibility';
 import { mobilePrivatePriceLabel, mobileShuttlePriceLabel } from '@/lib/home-hero-pricing';
 import { formatEuro, privateOneWayPrice, shuttleOneWayPrice } from '@/lib/prices';
@@ -136,6 +137,20 @@ function RenderAirportTransferBlocks({blocks}:{blocks:Array<{kind:'paragraph'|'s
   return <>{result}</>;
 }
 
+function RenderEnglishPriceSection({ section }: { section: ContentSection }) {
+  const blocks = section.blocks ?? [];
+  const current = section.heading === 'Current Airport Transfer Prices';
+  const group = section.heading === 'Which Transfer Costs Less for Your Group?';
+  return <>
+    {current || group ? <>
+      <RenderAirportTransferBlocks blocks={blocks.slice(0, 2)} />
+      {current ? <CurrentAirportPriceTable /> : <AirportGroupPriceTable />}
+      <RenderAirportTransferBlocks blocks={blocks.slice(2)} />
+    </> : <RenderAirportTransferBlocks blocks={blocks} />}
+    {section.heading === 'Booking Your Airport Transfer' && <a className="btn btn-primary" style={{ color: '#fff', textDecoration: 'none' }} href="#booking">Book your airport transfer</a>}
+  </>;
+}
+
 function PageBookingInfoChecklist() {
   return <BookingInfoChecklist />;
 }
@@ -184,6 +199,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
     ] : undefined,
   };
   const defaults = bookingDefaults(page);
+  const isEnglishPricePage = page.slug === 'airport-transfer-prices';
   const hasBookingForm = pageHasBookingForm(page.slug, Boolean(page.route));
   const usesGuideInlineBooking = !page.route && hasBookingForm && pageUsesGuideInlineBooking(page.slug);
   const guideIntroSectionCount = usesGuideInlineBooking ? guideInlineBookingSectionCount(page.slug) : 1;
@@ -194,8 +210,9 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
     <section className="page-hero"><div className="container">
       <div className="breadcrumb"><Link href="/">Home</Link><span>›</span><span>{page.h1}</span></div>
       <span className="eyebrow">{page.eyebrow}</span><h1>{page.h1}</h1><p className="lead">{page.lead}</p>
+      {isEnglishPricePage && <p className="lead">Compare shared shuttle, private Mercedes Vito and Mercedes Sprinter prices below to find the most suitable option for your group.</p>}
       <RouteQuickFacts page={page} />
-      <div className="hero-actions"><a className="btn btn-primary" href={hasBookingForm ? '#booking' : '/#booking'}>{page.route ? 'Book this shuttle' : 'Book airport service'}</a><Link className="btn btn-secondary" href="/">Airport shuttle</Link></div>
+      <div className="hero-actions"><a className="btn btn-primary" href={hasBookingForm ? '#booking' : '/#booking'}>{page.route ? 'Book this shuttle' : isEnglishPricePage ? 'Book airport transfer' : 'Book airport service'}</a><Link className="btn btn-secondary" href="/">Airport shuttle</Link></div>
       <div className="trust-row"><span>WhatsApp confirmation</span><span>One way or round trip</span><span>Cash to driver</span></div>
     </div></section>
 
@@ -225,7 +242,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
           {page.slug === 'cappadocia-shuttle-transfer' && <h2>About Our Cappadocia Shuttle Service</h2>}
           {page.introParagraphs?.map((text, i) => <p key={`intro-${i}`}><RichText text={text} /></p>)}
           <RouteAirportMeeting page={page} />
-          {page.sections.map((section) => <section className="content-section" key={section.heading}><h2>{section.heading}</h2>{page.slug === 'cappadocia-airport-transfer' && section.blocks ? <RenderAirportTransferBlocks blocks={section.blocks} /> : section.blocks ? section.blocks.map((block, i) => {
+          {page.sections.map((section) => <section className="content-section" key={section.heading}><h2>{section.heading}</h2>{isEnglishPricePage ? <RenderEnglishPriceSection section={section} /> : page.slug === 'cappadocia-airport-transfer' && section.blocks ? <RenderAirportTransferBlocks blocks={section.blocks} /> : section.blocks ? section.blocks.map((block, i) => {
             if (page.slug === 'cappadocia-shuttle-transfer' && section.heading === 'Kayseri and Nevsehir Airport Shuttle' && block.kind === 'paragraph' && block.text.startsWith('• ')) {
               if (block.text !== '• Goreme') return null;
               return <ul key={i} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(135px, 100%), 1fr))', columnGap: 12, rowGap: 4, listStylePosition: 'inside', paddingLeft: 0 }}>
@@ -235,7 +252,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
             return block.kind === 'subheading' ? <h3 key={i}>{block.text}</h3> : <p key={i}><RichText text={block.text} /></p>;
           }) : section.paragraphs.map((p, i) => <p key={i}><RichText text={p} /></p>)}{section.bullets && <ul className={section.bullets.length > 12 ? 'long-list' : undefined}>{section.bullets.map((b) => <li key={b}><RichText text={b} /></li>)}</ul>}</section>)}
 
-          {hasBookingForm && pageShowsBookingInfoChecklist(page.slug, 'en') && <PageBookingInfoChecklist />}
+          {hasBookingForm && !isEnglishPricePage && pageShowsBookingInfoChecklist(page.slug, 'en') && <PageBookingInfoChecklist />}
 
           <section className="content-section related-section"><h2>Related shuttle & transfer pages</h2><div className="related-grid">
             {page.related.slice(0, 8).map((related) => <Link className="related-card" href={`/${related}`} key={related}><strong>{prettySlug(related)}</strong><span>{page.slug === 'cappadocia-shuttle-transfer' ? ({
@@ -247,7 +264,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
             } as Record<string, string>)[related] ?? 'Route details, timing and booking' : 'Route details, timing and booking'} →</span></Link>)}
           </div></section>
 
-          <section className="content-section"><h2>Frequently asked questions</h2><div className="faq">{page.faq.map((item) => <details key={item.q}><summary>{item.q}</summary><p><RichText text={item.a} /></p></details>)}</div></section>
+          <section className="content-section"><h2>{isEnglishPricePage ? 'Frequently Asked Questions' : 'Frequently asked questions'}</h2><div className="faq">{page.faq.map((item) => <details key={item.q}><summary>{isEnglishPricePage ? <h3 style={{ display: 'inline', font: 'inherit', margin: 0 }}>{item.q}</h3> : item.q}</summary><p><RichText text={item.a} /></p></details>)}</div></section>
 
         </article>
 
