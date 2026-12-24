@@ -3248,7 +3248,7 @@ const rawPages: SeoPage[] = [
       },
       {
         "q": "Is 3 hours enough? What if I miss my flight?",
-        "a": "Kayseri and Nevsehir airports are small, so check-in and security usually take only a few minutes, not hours as at big airports like Istanbul. We carry more than 400 passengers a day, and to date, we have not received any reports of passengers missing their flights due to our transfer service. To get through the airport even faster, we recommend checking in online."
+        "a": "We usually drop you at the airport about 75–90 minutes before your flight. Because Kayseri and Nevsehir airports are small, this is enough time for check-in and security, which usually take only a few minutes, not hours as at big airports like Istanbul. We carry more than 400 passengers a day, and to date, we have not received any reports of passengers missing their flights due to our transfer service. To get through the airport even faster, we recommend checking in online."
       },
       {
         "q": "I want to get to the airport earlier. Is that possible?",

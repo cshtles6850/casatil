@@ -3510,7 +3510,7 @@ const rawPtPages: PtSeoPage[] = [
       },
       {
         "q": "3 horas são suficientes? E se eu perder o voo?",
-        "a": "Os aeroportos de Kayseri e Nevsehir são pequenos, então o check-in e a inspeção de segurança costumam levar apenas alguns minutos, e não horas como em grandes aeroportos como os de Istambul. Transportamos mais de 400 passageiros por dia e, até hoje, não recebemos nenhum relato de passageiros que tenham perdido o voo por causa do nosso serviço de transfer. Para passar pelos procedimentos ainda mais rápido, recomendamos fazer o check-in online."
+        "a": "Normalmente deixamos você no aeroporto cerca de 75–90 minutos antes do seu voo. Como os aeroportos de Kayseri e Nevsehir são pequenos, esse tempo é suficiente para o check-in e a inspeção de segurança, que costumam levar apenas alguns minutos, e não horas como em grandes aeroportos como os de Istambul. Transportamos mais de 400 passageiros por dia e, até hoje, não recebemos nenhum relato de passageiros que tenham perdido o voo por causa do nosso serviço de transfer. Para passar pelos procedimentos ainda mais rápido, recomendamos fazer o check-in online."
       },
       {
         "q": "Quero chegar mais cedo ao aeroporto. É possível?",

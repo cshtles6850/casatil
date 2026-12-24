@@ -3437,7 +3437,7 @@ const rawEsPages: EsSeoPage[] = [
       },
       {
         "q": "¿Son suficientes 3 horas? ¿Y si pierdo mi vuelo?",
-        "a": "Los aeropuertos de Kayseri y Nevsehir son pequeños, así que la facturación y el control de seguridad suelen durar solo unos minutos, no horas como en aeropuertos grandes como los de Estambul. Transportamos a más de 400 pasajeros al día y, hasta la fecha, no hemos recibido ningún aviso de pasajeros que hayan perdido su vuelo a causa de nuestro servicio de traslado. Para pasar los trámites aún más rápido, te recomendamos hacer el check-in online."
+        "a": "Normalmente te dejamos en el aeropuerto unos 75–90 minutos antes de tu vuelo. Como los aeropuertos de Kayseri y Nevsehir son pequeños, este tiempo es suficiente para la facturación y el control de seguridad, que suelen durar solo unos minutos, no horas como en aeropuertos grandes como los de Estambul. Transportamos a más de 400 pasajeros al día y, hasta la fecha, no hemos recibido ningún aviso de pasajeros que hayan perdido su vuelo a causa de nuestro servicio de traslado. Para pasar los trámites aún más rápido, te recomendamos hacer el check-in online."
       },
       {
         "q": "Quiero llegar antes al aeropuerto. ¿Es posible?",
