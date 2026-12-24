@@ -1,5 +1,6 @@
 import { towns } from './site';
 import { resolvePriceTokensDeep } from './price-content';
+import { pricePageLeadEs, pricePageComparisonEs, pricePageComparisonExampleEs, pricePageNavBlocksEs, pricePageMixedVitoExampleEs } from './airport-transfer-prices-es';
 import { shuttleOneWayPrice, privateOneWayPrice } from './prices';
 
 export type EsContentBlock = { kind: 'paragraph' | 'subheading'; text: string };
@@ -1558,99 +1559,348 @@ const rawEsPages: EsSeoPage[] = [
   },
   {
     "slug": "airport-transfer-prices",
-    "title": "Precios de traslado en Capadocia | Shuttle, Vito y Sprinter",
-    "description": "Consulta los precios actuales de traslado en Capadocia para shuttle compartido, Vito y Sprinter desde Kayseri y Nevsehir. Opciones de ida y vuelta.",
-    "twitterTitle": "Precios de traslado en Capadocia | Shuttle, Vito y Sprinter",
-    "twitterDescription": "Consulta los precios actuales de traslado en Capadocia para shuttle compartido, Vito y Sprinter desde Kayseri y Nevsehir. Opciones de ida y vuelta.",
+    "title": "Precios de traslados en Capadocia | Shuttle, Vito y Sprinter",
+    "description": "Consulta los precios de traslado entre Capadocia y los aeropuertos de Kayseri y Nevşehir. Compara shuttle compartido, Vito y Sprinter, con tarifas de ida y vuelta.",
+    "twitterTitle": "Precios de traslados en Capadocia | Shuttle, Vito y Sprinter",
+    "twitterDescription": "Consulta los precios de traslado entre Capadocia y los aeropuertos de Kayseri y Nevşehir. Compara shuttle compartido, Vito y Sprinter, con tarifas de ida y vuelta.",
     "eyebrow": "Tarifas claras",
-    "h1": "Precios de traslado desde el Aeropuerto en Capadocia",
-    "lead": "El shuttle compartido cuesta {{PRICE:kayseri:shuttle}} por persona y trayecto desde Kayseri (ASR) y {{PRICE:nevsehir:shuttle}} por persona y trayecto desde Nevsehir (NAV). Los traslados privados se cobran por vehículo y también varían según el aeropuerto.",
+    "h1": "Precios de traslados de aeropuerto en Capadocia",
+    "lead": pricePageLeadEs(),
     "sections": [
       {
-        "heading": "Precio del shuttle compartido",
-        "paragraphs": [
-          "Aeropuerto de Kayseri (ASR) → hoteles incluidos en Capadocia: **{{PRICE:kayseri:shuttle}} por persona y trayecto**. Aeropuerto de Nevsehir (NAV) → hoteles incluidos: **{{PRICE:nevsehir:shuttle}} por persona y trayecto**. Del hotel al aeropuerto se aplica la misma tarifa específica de ese aeropuerto. Ida y vuelta son {{PRICE:kayseri:shuttle:roundTrip}} por persona desde Kayseri y {{PRICE:nevsehir:shuttle:roundTrip}} por persona desde Nevsehir. Consulta todos los detalles en la [[página del shuttle|cappadocia-shuttle-transfer]]."
+        "heading": "Tarifas de traslado desde Kayseri y Nevşehir",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "El importe de tu traslado depende del aeropuerto, el servicio elegido, el número de pasajeros y si necesitas un solo trayecto o un viaje de ida y vuelta."
+          },
+          {
+            "kind": "paragraph",
+            "text": "El shuttle compartido se cobra por persona, mientras que los traslados privados se cobran por vehículo, siempre dentro de su capacidad máxima."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Las tarifas de ida y vuelta de esta tabla corresponden a viajes en los que se utiliza el mismo aeropuerto para ambos trayectos. Los traslados desde el hotel al aeropuerto tienen la misma tarifa de un trayecto que los servicios de llegada."
+          }
         ]
       },
       {
-        "heading": "Precios privados desde el Aeropuerto de Kayseri",
-        "paragraphs": [
-          "Mercedes Vito, máximo 5 pasajeros: **{{PRICE:kayseri:vito}} por vehículo y trayecto / {{PRICE:kayseri:vito:roundTrip}} por vehículo ida y vuelta**. Mercedes Sprinter, máximo 16 pasajeros: **{{PRICE:kayseri:sprinter}} por vehículo y trayecto / {{PRICE:kayseri:sprinter:roundTrip}} por vehículo ida y vuelta**."
+        "heading": "¿Qué traslado sale más económico según el número de viajeros?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Para conocer el coste real del transporte, conviene comparar cuánto pagará todo el grupo y no solamente el precio de una plaza."
+          },
+          {
+            "kind": "paragraph",
+            "text": "El shuttle compartido suele ser la alternativa más económica para una o dos personas y para grupos pequeños. Sin embargo, cuando aumenta el número de viajeros, repartir el precio de un vehículo privado puede resultar más barato que reservar varias plazas de shuttle."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Estos ejemplos muestran el coste total de un trayecto para todo el grupo:"
+          },
+          {
+            "kind": "subheading",
+            "text": "Si viajas por el aeropuerto de Kayseri (ASR)"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonEs("kayseri").join(" ")
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonExampleEs("kayseri", 8)
+          },
+          {
+            "kind": "subheading",
+            "text": "Si viajas por el aeropuerto de Nevşehir (NAV)"
+          },
+          ...pricePageNavBlocksEs(),
+          {
+            "kind": "subheading",
+            "text": "El precio no es la única diferencia entre ambos servicios"
+          },
+          {
+            "kind": "paragraph",
+            "text": "En un shuttle compartido puedes viajar junto a otros pasajeros con reserva confirmada. Puede ser necesario esperar a otros viajeros en el aeropuerto y realizar varias paradas en hoteles."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Un Vito o Sprinter privado se reserva exclusivamente para tu grupo, sin paradas adicionales para recoger o dejar a pasajeros de otras reservas."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Si llevas equipaje especialmente voluminoso, indícalo al solicitar el traslado para que se pueda comprobar si el vehículo es adecuado."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Aunque viajes en un grupo grande, no estás obligado a reservar un vehículo privado. Puedes elegir la modalidad que prefieras."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Consulta nuestra [[comparación entre shuttle compartido y traslado privado en Capadocia|cappadocia-shared-shuttle-vs-private-transfer]] para conocer mejor las diferencias."
+          }
         ]
       },
       {
-        "heading": "Precios privados desde el Aeropuerto de Nevsehir",
-        "paragraphs": [
-          "Mercedes Vito, máximo 5 pasajeros: **{{PRICE:nevsehir:vito}} por vehículo, ida / {{PRICE:nevsehir:vito:roundTrip}} por vehículo, ida y vuelta**. Mercedes Sprinter, máximo 16 pasajeros: **{{PRICE:nevsehir:sprinter}} por vehículo, ida / {{PRICE:nevsehir:sprinter:roundTrip}} por vehículo, ida y vuelta**. Consulta la [[página de traslado privado|private-airport-transfer-cappadocia]] para ver los vehículos y cuándo puede convenir más un servicio privado que el shuttle."
+        "heading": "Precios de solo ida, ida y vuelta y viajes con distintos aeropuertos",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "Traslados de un solo trayecto"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Las tarifas de un trayecto se aplican tanto a la recogida en el aeropuerto para llegar a tu alojamiento en Capadocia como al traslado desde tu hotel al aeropuerto de Kayseri o Nevşehir."
+          },
+          {
+            "kind": "subheading",
+            "text": "Ida y vuelta utilizando el mismo aeropuerto"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Si utilizas el mismo aeropuerto y el mismo tipo de servicio para la llegada y la salida, el precio de ida y vuelta es exactamente el doble de la tarifa de un trayecto."
+          },
+          {
+            "kind": "paragraph",
+            "text": "No se aplica un descuento especial por reservar ambos trayectos."
+          },
+          {
+            "kind": "subheading",
+            "text": "¿Qué pasa si llegas a Nevşehir y regresas desde Kayseri?"
+          },
+          {
+            "kind": "paragraph",
+            "text": "No es necesario utilizar la misma terminal aérea para entrar y salir de Capadocia. Puedes llegar a Nevşehir y tomar tu vuelo de regreso desde Kayseri, o hacer el recorrido inverso."
+          },
+          {
+            "kind": "paragraph",
+            "text": "En estos casos, cada traslado se calcula por separado según su aeropuerto y el servicio seleccionado."
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageMixedVitoExampleEs()
+          },
+          {
+            "kind": "paragraph",
+            "text": "El precio estándar de ida y vuelta que muestra el formulario de reserva corresponde al uso de un mismo aeropuerto."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Si tienes vuelos en aeropuertos diferentes, envíanos por WhatsApp los números de ambos vuelos, las fechas y los datos de tu alojamiento. Cada trayecto debe revisarse y confirmarse por separado."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Encontrarás más información en nuestra página de [[traslados de aeropuerto en Capadocia|cappadocia-airport-transfer]]."
+          }
         ]
       },
       {
-        "heading": "Precio por persona frente a precio por vehículo",
-        "paragraphs": [
-          "El total del shuttle aumenta con el número de pasajeros porque se cobra por persona. El traslado privado se cobra por vehículo, siempre que el grupo quepa en la categoría elegida: Vito hasta 5 personas y Sprinter hasta 16. Por eso, para un grupo grande un Sprinter puede resultar más económico por persona que el shuttle, aunque su precio por vehículo parezca mayor a primera vista. Además, no existe una única tarifa privada por trayecto: al elegir NAV, Vito cuesta {{PRICE:nevsehir:vito}} y Sprinter {{PRICE:nevsehir:sprinter}}; con ASR, {{PRICE:kayseri:vito}} y {{PRICE:kayseri:sprinter}}. Revisa el total después de seleccionar el aeropuerto."
+        "heading": "¿En qué localidades de Capadocia se aplican estas tarifas?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Los precios publicados corresponden a los alojamientos incluidos en nuestra zona de servicio habitual:"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Göreme"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Ürgüp"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Uçhisar"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Avanos"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Ortahisar"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Çavuşin"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Dentro de estas seis localidades, la tarifa correspondiente al aeropuerto elegido no cambia por la localidad en la que se encuentre tu hotel."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Siempre que el vehículo pueda acceder, la recogida y la llegada se realizan en tu hotel. Algunas calles estrechas o entradas de alojamientos históricos pueden requerir el uso de un punto cercano adecuado para el vehículo."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Si te alojas en un Airbnb o apartamento privado, debes utilizar un hotel cercano apropiado como punto de recogida o llegada, siguiendo las instrucciones del formulario. No ofrecemos recogidas ni traslados directamente en direcciones privadas de Airbnb o apartamentos."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Las solicitudes fuera de nuestra zona de servicio habitual deben consultarse por separado a través de WhatsApp."
+          }
         ]
       },
       {
-        "heading": "Ejemplos de total según el tamaño del grupo",
-        "paragraphs": [
-          "Por ejemplo, en el shuttle de Nevsehir dos personas pagan {{PRICE:nevsehir:shuttle:x2}} en total por un trayecto, cinco pagan {{PRICE:nevsehir:shuttle:x5}} y seis pagan {{PRICE:nevsehir:shuttle:x6}}. Compáralo con un Sprinter desde Nevsehir por {{PRICE:nevsehir:sprinter}} por vehículo. El Vito de Kayseri cuesta {{PRICE:kayseri:vito}}, pero admite un máximo de 5 pasajeros, así que no sirve para un grupo de seis. Hay que comparar el tamaño del grupo y la capacidad del vehículo, no solo el precio destacado."
+        "heading": "Formas de pago, cancelaciones y retrasos de vuelos",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "¿Cómo se paga el traslado?"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Todas las tarifas se muestran en euros. El pago se realiza exclusivamente en efectivo al conductor."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Aceptamos las siguientes monedas:"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Euros (EUR)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Dólares estadounidenses (USD)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Liras turcas (TRY)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Libras esterlinas (GBP)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Si pagas en una moneda distinta del euro, se aplica el tipo de cambio correspondiente en el momento del pago."
+          },
+          {
+            "kind": "paragraph",
+            "text": "No necesitas pagar un anticipo ni dejar un depósito para reservar. No se aceptan tarjetas de crédito, tarjetas de débito ni pagos en línea."
+          },
+          {
+            "kind": "subheading",
+            "text": "Cancelación gratuita"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Si cambian tus planes de viaje, puedes cancelar el traslado sin coste."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Siempre que sea posible, avísanos con al menos 24 horas de antelación."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Como no se exige ningún pago por adelantado, no hay un importe anticipado que deba reembolsarse."
+          },
+          {
+            "kind": "subheading",
+            "text": "Retrasos y cambios en el vuelo"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Realizamos el seguimiento de tu vuelo de llegada confirmado. Si ese mismo vuelo se retrasa, adaptamos la recogida a su nueva hora de llegada sin cobrar gastos adicionales de espera."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Si cambia tu número de vuelo, te asignan otro vuelo o se cancela el vuelo original, envíanos los nuevos datos por WhatsApp para comprobar nuevamente la disponibilidad del traslado."
+          },
+          {
+            "kind": "paragraph",
+            "text": "En los traslados de salida, organizamos la recogida en el hotel según la información de tu vuelo y la planificación del servicio. Te comunicaremos la hora de recogida antes de tu salida."
+          }
         ]
       },
       {
-        "heading": "Pago, moneda y datos de la reserva",
-        "paragraphs": [
-          "Los precios se publican en EUR y el pago se realiza en efectivo al conductor. También puede pagarse en efectivo en TRY, USD, EUR o GBP usando el tipo de cambio vigente en el momento del pago. Ida y vuelta equivale simplemente a dos trayectos al precio publicado, sin una tarifa especial de paquete. Para reservar seguimos necesitando número de vuelo, hotel, nombres de los pasajeros; la reserva queda confirmada después de revisar estos datos por WhatsApp. Esto es especialmente importante cuando el acceso al hotel es poco habitual, se utilizan aeropuertos distintos o la solicitud está fuera de la cobertura estándar del shuttle compartido."
+        "heading": "Cómo reservar tu traslado en Capadocia",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Selecciona en el formulario el aeropuerto, el tipo de trayecto, el servicio de traslado y el número de pasajeros. Así podrás consultar el importe total correspondiente a tu viaje."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Ten preparados estos datos:"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Nombre completo de todos los pasajeros."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Fecha del traslado y número de vuelo."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Nombre completo del hotel o alojamiento."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Número de WhatsApp activo."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Al enviar el formulario, estás realizando una solicitud de reserva. Esto no significa que el traslado esté confirmado automáticamente."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Tu reserva se confirma cuando nuestro equipo ha revisado los datos y recibes el mensaje de confirmación por WhatsApp."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Si has reservado un traslado de llegada, recoge tu equipaje y dirígete a la salida de la terminal. Allí encontrarás al conductor o a un representante con un cartel que muestra el nombre del pasajero indicado en la reserva."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Puedes conocer más detalles en nuestras páginas de [[shuttle compartido en Capadocia|cappadocia-shuttle-transfer]] y [[traslado privado en Capadocia|private-airport-transfer-cappadocia]]."
+          }
         ]
       }
     ],
     "faq": [
       {
-        "q": "¿Puedo cancelar mi traslado?",
-        "a": "La cancelación es gratuita. Si es posible, avísanos con al menos 24 horas de antelación. No hay pago anticipado, por lo que no es necesario tramitar ningún reembolso."
+        "q": "¿El precio del traslado privado es por persona o por vehículo?",
+        "a": "Los precios de Mercedes Vito y Mercedes Sprinter corresponden al vehículo completo, siempre que no se supere su capacidad máxima de pasajeros. El shuttle compartido se cobra por persona."
       },
       {
-        "q": "¿Cuánto cuesta el shuttle del aeropuerto en Capadocia?",
-        "a": "Kayseri cuesta {{PRICE:kayseri:shuttle}} por persona y trayecto; Nevsehir, {{PRICE:nevsehir:shuttle}} por persona y trayecto."
+        "q": "¿Puedo reservar un Mercedes Vito para seis personas?",
+        "a": "No. El Mercedes Vito admite un máximo de cinco pasajeros. Los grupos de seis o más personas pueden elegir un Sprinter privado, con capacidad para hasta dieciséis pasajeros, o solicitar un shuttle compartido."
       },
       {
-        "q": "¿Cuánto cuesta el shuttle de ida y vuelta?",
-        "a": "Ida y vuelta cuesta {{PRICE:kayseri:shuttle:roundTrip}} por persona desde Kayseri y {{PRICE:nevsehir:shuttle:roundTrip}} por persona desde Nevsehir."
+        "q": "¿Los grupos grandes pueden reservar un shuttle compartido?",
+        "a": "Sí. Se pueden solicitar reservas de shuttle compartido para grupos de hasta dieciséis pasajeros. Aunque un vehículo privado puede ofrecer un precio total más económico para grupos grandes, la elección del servicio es tuya."
       },
       {
-        "q": "¿Cuánto cuesta el Vito desde Kayseri?",
-        "a": "{{PRICE:kayseri:vito}} por vehículo y trayecto; {{PRICE:kayseri:vito:roundTrip}} por vehículo ida y vuelta."
+        "q": "¿Hay traslados para vuelos nocturnos o que salen muy temprano?",
+        "a": "Nuestros servicios de traslado funcionan durante todo el año. Organizamos cada trayecto según los datos de tu vuelo y comprobamos la disponibilidad para tu horario de llegada o salida. Puedes solicitar tanto un shuttle compartido como un traslado privado."
       },
       {
-        "q": "¿Cuánto cuesta el Sprinter desde Kayseri?",
-        "a": "{{PRICE:kayseri:sprinter}} por vehículo y trayecto; {{PRICE:kayseri:sprinter:roundTrip}} por vehículo ida y vuelta."
+        "q": "¿Tengo que pagar más si mi vuelo de llegada se retrasa?",
+        "a": "No se cobran gastos adicionales de espera cuando se retrasa el mismo vuelo de llegada que figura en tu reserva confirmada. Si te asignan otro vuelo o cambia el número de vuelo, envíanos la información actualizada por WhatsApp para comprobar nuevamente la disponibilidad."
       },
       {
-        "q": "¿Cuánto cuesta el Vito desde Nevsehir?",
-        "a": "{{PRICE:nevsehir:vito}} por vehículo y trayecto; {{PRICE:nevsehir:vito:roundTrip}} por vehículo ida y vuelta."
+        "q": "¿Qué fecha debo indicar si mi vuelo aterriza después de medianoche?",
+        "a": "Utiliza la fecha local de llegada que aparece en tu billete. Por ejemplo, si tu vuelo sale el lunes por la noche y aterriza el martes de madrugada, debes indicar el martes como fecha de llegada."
       },
       {
-        "q": "¿Cuánto cuesta el Sprinter desde Nevsehir?",
-        "a": "{{PRICE:nevsehir:sprinter}} por vehículo y trayecto; {{PRICE:nevsehir:sprinter:roundTrip}} por vehículo ida y vuelta."
+        "q": "¿Puedo llegar al aeropuerto de Nevşehir y regresar desde Kayseri?",
+        "a": "Sí. Cada traslado se calcula utilizando la tarifa de su aeropuerto y el servicio correspondiente. Envíanos los datos de los dos vuelos por WhatsApp para confirmar la disponibilidad y el importe total."
       },
       {
-        "q": "¿Los precios privados son por persona?",
-        "a": "No. Se cobran por vehículo dentro de la capacidad indicada."
-      },
-      {
-        "q": "¿Cambia el precio entre Goreme y Urgup?",
-        "a": "La tarifa privada publicada según el aeropuerto es la misma para las localidades centrales incluidas en el servicio."
-      },
-      {
-        "q": "¿Puedo pagar en TRY, USD, EUR o GBP?",
-        "a": "Sí. Puede acordarse pago en efectivo en TRY, USD, EUR o GBP con el tipo de cambio vigente en el momento del pago."
-      },
-      {
-        "q": "¿Hay descuento por ida y vuelta?",
-        "a": "No se aplica un descuento específico; la ida y vuelta cuesta exactamente el doble del trayecto de ida."
-      },
-      {
-        "q": "¿Cuándo queda confirmada la reserva?",
-        "a": "Cuando los datos de la reserva se confirman por WhatsApp."
+        "q": "¿Puedo cancelar mi traslado gratuitamente?",
+        "a": "Sí. La cancelación es gratuita. Siempre que sea posible, avísanos con al menos 24 horas de antelación. Como no se requiere un pago anticipado, no hay ningún importe adelantado que deba devolverse."
       }
     ],
     "related": [
