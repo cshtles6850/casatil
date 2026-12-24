@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { MobileBookingCta } from '@/components/MobileBookingCta';
 import { MeetingSteps } from '@/components/MeetingSteps';
 import { RichText } from '@/components/RichText';
+import { CurrentAirportPriceTableZh, AirportGroupPriceTableZh } from '@/components/ChineseAirportPriceTables';
 import { airports, SITE, towns } from '@/lib/site';
 import { zhPageBySlug, zhPages, zhPrettySlug, zhTownNames, type ZhSeoPage } from '@/lib/content-zh';
 import { guideInlineBookingSectionCount, pageHasBookingForm, pageUsesGuideInlineBooking, pageShowsBookingInfoChecklist } from '@/lib/booking-visibility';
@@ -123,6 +124,39 @@ function RouteQuickFactsZh({ page }: { page: ZhSeoPage }) {
   />;
 }
 
+function RenderPriceBlocksZh({ blocks }: { blocks: NonNullable<ZhSeoPage['sections'][number]['blocks']> }) {
+  const result: Array<import('react').ReactNode> = [];
+  for (let i = 0; i < blocks.length;) {
+    const block = blocks[i];
+    if (block.kind === 'subheading') { result.push(<h3 key={i}>{block.text}</h3>); i++; continue; }
+    if (block.text.startsWith('• ')) {
+      const start = i, items: string[] = [];
+      while (i < blocks.length && blocks[i].kind === 'paragraph' && blocks[i].text.startsWith('• ')) {
+        items.push(blocks[i].text.slice(2)); i++;
+      }
+      result.push(<ul key={start}>{items.map((item, index) => <li key={index}><RichText text={item} prefix="/zh-cn" /></li>)}</ul>);
+      continue;
+    }
+    result.push(<p key={i}><RichText text={block.text} prefix="/zh-cn" /></p>); i++;
+  }
+  return <>{result}</>;
+}
+
+function RenderChinesePriceSection({ section }: { section: ZhSeoPage['sections'][number] }) {
+  const blocks = section.blocks ?? [];
+  const current = section.heading === '开塞利与内夫谢希尔机场接送价目表';
+  const group = section.heading === '几个人拼车更划算？什么时候值得包车？';
+  const introCount = current ? 2 : 3;
+  return <>
+    {current || group ? <>
+      <RenderPriceBlocksZh blocks={blocks.slice(0, introCount)} />
+      {current ? <CurrentAirportPriceTableZh /> : <AirportGroupPriceTableZh />}
+      <RenderPriceBlocksZh blocks={blocks.slice(introCount)} />
+    </> : <RenderPriceBlocksZh blocks={blocks} />}
+    {section.heading === '如何预订卡帕多奇亚机场接送？' && <a className="btn btn-primary" style={{ color: '#fff', textDecoration: 'none' }} href="#booking">立即预订机场接送</a>}
+  </>;
+}
+
 function PageBookingInfoChecklistZh() {
   return <BookingInfoChecklist locale="zh-CN" />;
 }
@@ -171,18 +205,20 @@ export default async function ChineseSeoPage({ params }: { params: Promise<{ slu
     ]:undefined,
   };
   const defaults=bookingDefaults(page);
+  const isChinesePricePage = page.slug === 'airport-transfer-prices';
   const hasBookingForm = pageHasBookingForm(page.slug, Boolean(page.route));
   const usesGuideInlineBooking = !page.route && hasBookingForm && pageUsesGuideInlineBooking(page.slug);
   const guideIntroSectionCount = usesGuideInlineBooking ? guideInlineBookingSectionCount(page.slug) : 1;
   const mainClassName = [page.route ? 'route-page' : '', hasBookingForm ? 'has-booking-cta' : ''].filter(Boolean).join(' ') || undefined;
 
-  const renderSection = (section: ZhSeoPage['sections'][number]) => <section className="content-section" key={section.heading}><h2>{section.heading}</h2>{section.blocks ? section.blocks.map((block,i)=>block.kind==='subheading'?<h3 key={i}>{block.text}</h3>:<p key={i}><RichText text={block.text} prefix="/zh-cn" /></p>) : section.paragraphs.map((p,i)=><p key={i}><RichText text={p} prefix="/zh-cn" /></p>)}{section.bullets&&<ul className={section.bullets.length>12?'long-list':undefined}>{section.bullets.map((b)=><li key={b}><RichText text={b} prefix="/zh-cn" /></li>)}</ul>}</section>;
+  const renderSection = (section: ZhSeoPage['sections'][number]) => <section className="content-section" key={section.heading}><h2>{section.heading}</h2>{isChinesePricePage ? <RenderChinesePriceSection section={section} /> : section.blocks ? section.blocks.map((block,i)=>block.kind==='subheading'?<h3 key={i}>{block.text}</h3>:<p key={i}><RichText text={block.text} prefix="/zh-cn" /></p>) : section.paragraphs.map((p,i)=><p key={i}><RichText text={p} prefix="/zh-cn" /></p>)}{section.bullets&&<ul className={section.bullets.length>12?'long-list':undefined}>{section.bullets.map((b)=><li key={b}><RichText text={b} prefix="/zh-cn" /></li>)}</ul>}</section>;
 
   return <main lang="zh-CN" className={mainClassName}>
     <JsonLd data={faqSchema}/><JsonLd data={breadcrumb}/><JsonLd data={primarySchema}/>
     <section className="page-hero"><div className="container">
       <div className="breadcrumb"><Link href="/zh-cn">首页</Link><span>›</span><span>{page.h1}</span></div>
       <span className="eyebrow">{page.eyebrow}</span><h1>{page.h1}</h1><p className="lead">{page.lead}</p>
+      {isChinesePricePage && <p className="lead">无论您是独自旅行、与家人同行，还是多人结伴出游，都可以根据机场、同行人数和预算，比较拼车班车与私人包车的实际费用。</p>}
       <RouteQuickFactsZh page={page} />
       <div className="hero-actions"><a className="btn btn-primary" href={hasBookingForm ? '#booking' : '/zh-cn#booking'}>{page.route ? '预订机场班车' : '预订机场接送'}</a><Link className="btn btn-secondary" href="/zh-cn">机场班车首页</Link></div>
       <div className="trust-row"><span>WhatsApp 确认</span><span>单程或往返</span><span>现金支付给司机</span></div>
@@ -212,14 +248,14 @@ export default async function ChineseSeoPage({ params }: { params: Promise<{ slu
           {page.introParagraphs?.map((text,i)=><p key={`intro-${i}`}><RichText text={text} prefix="/zh-cn" /></p>)}
           <RouteAirportMeetingZh page={page} />
           {page.sections.map(renderSection)}
-          {hasBookingForm && pageShowsBookingInfoChecklist(page.slug, 'zh-CN') && <PageBookingInfoChecklistZh />}
+          {hasBookingForm && !isChinesePricePage && pageShowsBookingInfoChecklist(page.slug, 'zh-CN') && <PageBookingInfoChecklistZh />}
           <section className="content-section related-section"><h2>相关机场班车与接送页面</h2><div className="related-grid">{page.related.slice(0,8).map((related)=><Link className="related-card" href={`/zh-cn/${related}`} key={related}><strong>{zhPrettySlug(related)}</strong><span>{page.slug === 'cappadocia-shuttle-transfer' ? ({
   'kayseri-airport-shuttle': '开塞利机场路线、参考车程与预订',
   'nevsehir-airport-shuttle': '内夫谢希尔机场路线与接送信息',
   'private-airport-transfer-cappadocia': '私人接送车型、人数与预订',
   'airport-transfer-prices': '查看当前拼车与私人接送价格',
 } as Record<string, string>)[related] ?? '查看路线、时间与预订信息 →' : '查看路线、时间与预订信息 →'}</span></Link>)}</div></section>
-          <section className="content-section"><h2>常见问题</h2><div className="faq">{page.faq.map((item)=><details key={item.q}><summary>{item.q}</summary><p><RichText text={item.a} prefix="/zh-cn" /></p></details>)}</div></section>
+          <section className="content-section"><h2>常见问题</h2><div className="faq">{page.faq.map((item)=><details key={item.q}><summary>{isChinesePricePage ? <h3 style={{ display: 'inline', font: 'inherit', margin: 0 }}>{item.q}</h3> : item.q}</summary>{isChinesePricePage ? item.a.split('\n\n').map((paragraph, i) => <p key={i}><RichText text={paragraph} prefix="/zh-cn" /></p>) : <p><RichText text={item.a} prefix="/zh-cn" /></p>}</details>)}</div></section>
         </article>
         {page.route && <aside className="sidebar route-booking-sidebar" id="booking"><div className="sidebar-booking"><BookingFormZh compact {...defaults}/></div></aside>}
         {!page.route && hasBookingForm && <aside className="sidebar" id="booking"><RouteSummaryZh page={page}/><div className="sidebar-booking"><BookingFormZh compact {...defaults}/></div></aside>}

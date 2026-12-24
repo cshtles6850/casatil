@@ -1,5 +1,6 @@
 import type { SeoPage } from './content';
 import { resolvePriceTokensDeep } from './price-content';
+import { pricePageLeadZh, pricePageComparisonZh, pricePageComparisonExampleZh, pricePageMixedVitoExampleZh } from './airport-transfer-prices-zh';
 import { shuttleOneWayPrice, privateOneWayPrice } from './prices';
 export type ZhSeoPage = SeoPage;
 
@@ -1300,101 +1301,353 @@ const rawZhPages: SeoPage[] = [
   },
   {
     "slug": "airport-transfer-prices",
-    "title": "卡帕多奇亚机场接送价格｜拼车与私人车价目",
-    "description": "卡帕多奇亚机场接送价格指南：比较 ASR/NAV 共享班车、私人 Vito 与 Sprinter 的当前费用，以及单程、往返和按人/按车计价方式。",
+    "title": "卡帕多奇亚机场接送价格｜拼车、Vito 与 Sprinter 包车",
+    "description": "查询开塞利机场（ASR）和内夫谢希尔机场（NAV）往返卡帕多奇亚的接送价格。比较拼车、Vito 与 Sprinter 包车费用，按同行人数选择合适的单程或往返接送服务。",
     "eyebrow": "透明固定价格",
     "h1": "卡帕多奇亚机场接送价格",
-    "lead": "共享拼车从开塞利（ASR）为 {{PRICE:kayseri:shuttle}}/人/单程，从内夫谢希尔（NAV）为 {{PRICE:nevsehir:shuttle}}/人/单程；私人车按机场和车型计价。这里把单程、往返和车辆容量一次说明清楚。",
+    "lead": pricePageLeadZh(),
     "sections": [
       {
-        "heading": "共享班车价格",
-        "paragraphs": [
-          "开塞利机场（ASR）→ 服务覆盖范围内的卡帕多奇亚酒店：**{{PRICE:kayseri:shuttle}}/人/单程**。内夫谢希尔机场（NAV）→ 服务覆盖范围内的酒店：**{{PRICE:nevsehir:shuttle}}/人/单程**。酒店到机场按对应机场的同一单程价计算；往返为开塞利 {{PRICE:kayseri:shuttle:roundTrip}}/人、内夫谢希尔 {{PRICE:nevsehir:shuttle:roundTrip}}/人。完整路线说明见 [[共享班车页面|cappadocia-shuttle-transfer]]。"
+        "heading": "开塞利与内夫谢希尔机场接送价目表",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "机场接送费用取决于所选机场、服务类型、乘客人数及单程或往返安排。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "拼车按乘客人数收费，私人 Vito 和 Sprinter 则在规定载客人数范围内按整车收费。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "表中的往返价格适用于使用同一座机场的接机和送机行程。酒店前往机场与机场前往酒店，均适用对应机场的单程价格。"
+          }
         ]
       },
       {
-        "heading": "开塞利机场私人接送价格",
-        "paragraphs": [
-          "Mercedes Vito，最多 5 人：**每车 {{PRICE:kayseri:vito}} 单程 / {{PRICE:kayseri:vito:roundTrip}} 往返**。Mercedes Sprinter，最多 16 人：**每车 {{PRICE:kayseri:sprinter}} 单程 / {{PRICE:kayseri:sprinter:roundTrip}} 往返**。"
+        "heading": "几个人拼车更划算？什么时候值得包车？",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "选择机场接送时，不妨先计算所有同行人员的总费用，而不是只比较单人价格。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "对于独自出行、情侣和人数较少的旅行团体，拼车通常更经济。不过，随着同行人数增加，按整车收费的私人 Sprinter 可能比购买多个拼车座位更划算。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "以下是不同人数对应的单程接送总价："
+          },
+          {
+            "kind": "subheading",
+            "text": "从开塞利机场（ASR）出发"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonZh("kayseri")
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonExampleZh("kayseri", 8)
+          },
+          {
+            "kind": "subheading",
+            "text": "从内夫谢希尔机场（NAV）出发"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonZh("nevsehir")
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonExampleZh("nevsehir", 12)
+          },
+          {
+            "kind": "subheading",
+            "text": "除了价格，还需要考虑乘车方式"
+          },
+          {
+            "kind": "paragraph",
+            "text": "拼车班车可能搭载其他已确认预订的乘客，需要等候其他抵达旅客，途中也可能停靠多家酒店。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "私人 Vito 或 Sprinter 仅供您预订的同行人员使用，不会为了接送其他订单的旅客而额外停靠酒店。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "如果携带超大行李或较多占用车辆空间的物品，请在预订时提前说明，以便确认车辆安排是否合适。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "多人同行并不意味着必须选择包车。您仍然可以根据预算和乘车偏好选择拼车服务。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "如需进一步了解两种方式的区别，请阅读[[卡帕多奇亚拼车与私人接送对比|cappadocia-shared-shuttle-vs-private-transfer]]。"
+          }
         ]
       },
       {
-        "heading": "内夫谢希尔机场私人接送价格",
-        "paragraphs": [
-          "Mercedes Vito，最多 5 人：**每车 {{PRICE:nevsehir:vito}} 单程 / {{PRICE:nevsehir:vito:roundTrip}} 往返**。Mercedes Sprinter，最多 16 人：**每车 {{PRICE:nevsehir:sprinter}} 单程 / {{PRICE:nevsehir:sprinter:roundTrip}} 往返**。车型详情和适用场景见 [[私人接送页面|private-airport-transfer-cappadocia]]。"
+        "heading": "单程、往返及不同机场进出的费用怎么算？",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "单程机场接送"
+          },
+          {
+            "kind": "paragraph",
+            "text": "单程价格适用于开塞利机场或内夫谢希尔机场至卡帕多奇亚酒店的接机服务，也适用于从酒店前往所选机场的送机服务。"
+          },
+          {
+            "kind": "subheading",
+            "text": "使用同一座机场的往返接送"
+          },
+          {
+            "kind": "paragraph",
+            "text": "如果抵达和离开时使用同一座机场，并选择相同的接送服务，往返费用就是对应单程价格的两倍。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "往返接送没有额外折扣。"
+          },
+          {
+            "kind": "subheading",
+            "text": "内夫谢希尔进、开塞利出，可以预订吗？"
+          },
+          {
+            "kind": "paragraph",
+            "text": "可以。您不必在抵达和离开卡帕多奇亚时使用同一座机场。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "如果两段行程涉及不同机场，应按照各段行程对应的机场及所选服务分别计算费用。"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageMixedVitoExampleZh()
+          },
+          {
+            "kind": "paragraph",
+            "text": "预订表单中显示的标准往返价格适用于同一座机场的接机与送机。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "如果您计划从一座机场抵达、从另一座机场离开，请通过 WhatsApp 提供两段航班的航班号、出行日期及住宿信息，以便分别核对并确认两段接送安排。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "更多说明请查看[[卡帕多奇亚机场接送服务|cappadocia-airport-transfer]]。"
+          }
         ]
       },
       {
-        "heading": "按人计价与按车计价",
-        "paragraphs": [
-          "共享班车按人数计价，所以人数增加时总价也增加。私人接送按整车计价，只要团队不超过车型容量：Vito 最多 5 人、Sprinter 最多 16 人。因此团队较大时，Sprinter 的人均成本有时会低于共享班车。私人单程价格也不是一个统一数字：NAV 为 Vito {{PRICE:nevsehir:vito}} / Sprinter {{PRICE:nevsehir:sprinter}}，ASR 为 Vito {{PRICE:kayseri:vito}} / Sprinter {{PRICE:kayseri:sprinter}}，选择机场后应再次确认总价。"
+        "heading": "这些接送价格适用于哪些住宿区域？",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "上述标准机场接送价格适用于卡帕多奇亚以下六个主要住宿区域："
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 格雷梅（Göreme）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 于尔居普（Ürgüp）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 乌奇希萨尔（Uçhisar）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 阿瓦诺斯（Avanos）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 奥塔西萨（Ortahisar）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 恰武辛（Çavuşin）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "在这些标准服务区域内，接送费用不会因为酒店所在城镇不同而改变。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "卡帕多奇亚部分洞穴酒店和历史街区的道路较窄。如果道路条件允许，车辆会在酒店接送您；如果无法到达酒店入口，则安排在附近适合车辆通行的地点上下车。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "如果您入住 Airbnb 或私人公寓，请按照预订表单中的说明，选择附近合适的酒店作为接送地点。我们不直接前往私人住宿地址接送。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "标准服务区域以外的需求，需要通过 WhatsApp 单独确认。"
+          }
         ]
       },
       {
-        "heading": "不同人数的价格示例",
-        "paragraphs": [
-          "以内夫谢希尔共享班车为例：两人单程合计 {{PRICE:nevsehir:shuttle:x2}}，五人合计 {{PRICE:nevsehir:shuttle:x5}}，六人合计 {{PRICE:nevsehir:shuttle:x6}}。可再与内夫谢希尔 Sprinter 每车 {{PRICE:nevsehir:sprinter}} 比较。Kayseri Vito 为 {{PRICE:kayseri:vito}}，但最多 5 人，因此不能作为六人车型。比较时应把人数和车辆容量一起看，而不是只看一个标价。"
+        "heading": "如何付款？取消预订或航班延误会产生额外费用吗？",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "付款方式与可接受币种"
+          },
+          {
+            "kind": "paragraph",
+            "text": "接送价格以欧元显示，费用仅以现金支付给司机。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "我们接受以下四种现金币种："
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 欧元（EUR）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 美元（USD）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 土耳其里拉（TRY）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 英镑（GBP）"
+          },
+          {
+            "kind": "paragraph",
+            "text": "使用欧元以外的币种付款时，按照付款时适用的汇率计算。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "预订无需提前付款，也无需支付订金。不接受信用卡、借记卡及在线支付。"
+          },
+          {
+            "kind": "subheading",
+            "text": "免费取消预订"
+          },
+          {
+            "kind": "paragraph",
+            "text": "如果旅行计划发生变化，您可以免费取消机场接送预订。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "如有可能，请至少提前 24 小时通知我们。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "由于预订无需提前付款，因此取消时没有需要退还的预付款。"
+          },
+          {
+            "kind": "subheading",
+            "text": "航班延误与航班变更"
+          },
+          {
+            "kind": "paragraph",
+            "text": "我们会跟踪您已确认的抵达航班。如果原航班延误，将根据更新后的抵达时间调整接机安排，不收取额外等候费用。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "如果航班号发生变化、您被安排乘坐其他航班，或者原航班被取消，请通过 WhatsApp 发送新的航班信息，以便重新检查接送服务是否可安排。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "送机服务的酒店接人时间将根据您的出发航班及实际接送计划安排，并在出发前另行通知您。"
+          }
         ]
       },
       {
-        "heading": "付款、币种与预订资料",
-        "paragraphs": [
-          "价格以 EUR 公布，费用以现金支付给司机；TRY、USD、EUR 或 GBP 现金也可按付款时的当前汇率支付。往返就是两段单程按公布价格计算，没有单独的套餐价。预订仍需要航班号、酒店、乘客姓名，并在 WhatsApp 核对这些资料后确认；遇到特殊酒店通行、不同机场进出或非标准共享覆盖请求时，这一点尤其重要。"
+        "heading": "如何预订卡帕多奇亚机场接送？",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "在预订表单中选择实际使用的机场、单程或往返、接送方式和乘客人数，即可查看适用的接送总价。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "请提前准备以下资料："
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 所有乘客的完整姓名。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 接送日期及航班号。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 完整的酒店或住宿名称。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• 可以正常接收消息的 WhatsApp 号码。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "提交表单仅代表发送预订申请，并不意味着预约已经自动确认。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "我们核对您的出行信息后，您收到 WhatsApp 预订确认消息时，预约才正式确认。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "抵达机场后，请领取行李并前往航站楼出口。司机或接机人员将在出口处举着写有预订乘客姓名的接机牌与您会合。"
+          },
+          {
+            "kind": "paragraph",
+            "text": "您也可以查看[[卡帕多奇亚机场拼车接送|cappadocia-shuttle-transfer]]和[[卡帕多奇亚私人机场接送|private-airport-transfer-cappadocia]]的详细服务说明。"
+          }
         ]
       }
     ],
     "faq": [
       {
-        "q": "可以取消接送预订吗？",
-        "a": "取消免费。如有可能，请至少提前 24 小时通知我们。无需预付款，因此没有退款手续。"
+        "q": "私人包车价格是按人收费还是按整车收费？",
+        "a": "私人 Vito 和 Sprinter 均按整车收费，只要乘客人数不超过所选车型的载客上限。拼车班车则按乘客人数收费。\n\n因此，2 人和 5 人预订同一座机场的同一种私人 Vito 服务，适用的整车价格相同。"
       },
       {
-        "q": "两座机场目前的拼车价格分别是多少？",
-        "a": "ASR 为 {{PRICE:kayseri:shuttle}}/人/单程，NAV 为 {{PRICE:nevsehir:shuttle}}/人/单程。"
+        "q": "6 人同行可以预订一辆 Vito 吗？",
+        "a": "不可以。Mercedes Vito 最多可乘坐 5 位乘客。6 人及以上的团体可以选择最多乘坐 16 人的私人 Sprinter，也可以继续选择拼车服务。"
       },
       {
-        "q": "儿童也按人计算吗？",
-        "a": "拼车按预订乘客人数计算；如有儿童座椅等需求应在备注中说明并确认。"
+        "q": "多人团体也能选择拼车吗？",
+        "a": "可以。最多 16 人的团体可以提交拼车预订申请。人数较多时，私人 Sprinter 的总价可能更低，但最终选择哪种接送方式由您决定。"
       },
       {
-        "q": "Vito 两个人和五个人价格一样吗？",
-        "a": "是，只要不超过 5 人，私人 Vito 按整车固定价。"
+        "q": "深夜抵达或清晨出发，可以安排机场接送吗？",
+        "a": "我们的机场接送服务全年运营。具体安排将根据您的抵达或出发航班确定，并核对相应时段的服务可用情况。您可以提交拼车或私人包车预订申请。"
       },
       {
-        "q": "Sprinter 适合 16 人吗？",
-        "a": "最多 16 位乘客；实际行李量很大时建议提前说明。"
+        "q": "抵达航班延误，需要额外支付等候费吗？",
+        "a": "如果已确认的原抵达航班延误，不会收取额外等候费用。如果您改乘其他航班或航班号发生变化，请通过 WhatsApp 提供新信息，以便重新确认服务安排。"
       },
       {
-        "q": "往返有折扣吗？",
-        "a": "当前规则是单程价格的正好两倍，没有另外折扣。"
+        "q": "如果航班在午夜之后抵达，应该填写哪一天？",
+        "a": "请以机票上的当地抵达日期为准。\n\n例如，周一晚上出发、周二凌晨抵达的航班，应将周二填写为抵达日期。"
       },
       {
-        "q": "价格包括酒店接送吗？",
-        "a": "服务覆盖区域按已确认酒店或附近安全点接送。"
+        "q": "可以从内夫谢希尔机场抵达，再从开塞利机场离开吗？",
+        "a": "可以。两段接送费用分别按照各自的机场和所选服务计算。请通过 WhatsApp 提供两段航班资料，以便确认服务可用情况和总费用。"
       },
       {
-        "q": "航班改签会自动改变价格吗？",
-        "a": "路线和车型不变时通常不因单纯时间变化改变公开价格，但实际新安排需要重新确认。"
-      },
-      {
-        "q": "怎么付款？",
-        "a": "按确认方式现金支付给司机。"
-      },
-      {
-        "q": "6 人从 NAV 选择拼车还是 Sprinter 更便宜？",
-        "a": "6 人从 NAV 乘拼车单程合计 {{PRICE:nevsehir:shuttle:x6}}；NAV Sprinter 为 {{PRICE:nevsehir:sprinter}}/车/单程。请比较当前总价、直达需求、行李和车辆独立性。"
-      },
-      {
-        "q": "从 ASR 切换到 NAV 后应使用哪组私人接送价格？",
-        "a": "应按所选机场使用对应的整车单程价格：NAV 的 Vito/Sprinter 为 {{PRICE:nevsehir:vito}}/{{PRICE:nevsehir:sprinter}}，ASR 为 {{PRICE:kayseri:vito}}/{{PRICE:kayseri:sprinter}}。"
-      },
-      {
-        "q": "如果抵达 NAV、离开 ASR，往返怎么计算？",
-        "a": "两段按各自机场私人单程价分别相加，不能直接把其中一座机场的价格乘以二。"
-      },
-      {
-        "q": "公开价格包含特殊区域酒店吗？",
-        "a": "公开价格针对标准服务覆盖区域；区域外或特殊要求应先通过 WhatsApp 确认。"
+        "q": "机场接送预订可以免费取消吗？",
+        "a": "可以。取消预订不收取费用。如有可能，请至少提前 24 小时通知我们。由于无需预付款，因此没有需要退还的预付金额。"
       }
     ],
     "related": [
@@ -1402,8 +1655,8 @@ const rawZhPages: SeoPage[] = [
       "kayseri-airport-shuttle",
       "nevsehir-airport-shuttle"
     ],
-    "twitterTitle": "卡帕多奇亚机场接送价格｜拼车与私人车价目",
-    "twitterDescription": "卡帕多奇亚机场接送价格指南：比较 ASR/NAV 共享班车、私人 Vito 与 Sprinter 的当前费用，以及单程、往返和按人/按车计价方式。"
+    "twitterTitle": "卡帕多奇亚机场接送价格｜拼车、Vito 与 Sprinter 包车",
+    "twitterDescription": "查询开塞利机场（ASR）和内夫谢希尔机场（NAV）往返卡帕多奇亚的接送价格。比较拼车、Vito 与 Sprinter 包车费用，按同行人数选择合适的单程或往返接送服务。"
   },
   {
     "slug": "kayseri-airport-shuttle",
