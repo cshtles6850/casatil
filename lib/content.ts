@@ -1,5 +1,6 @@
 import { towns } from './site';
 import { resolvePriceTokensDeep } from './price-content';
+import { pricePageLead, pricePageComparison, pricePageComparisonExample, pricePageMixedVitoExample } from './airport-transfer-prices-en';
 
 export type ContentBlock = { kind: 'paragraph' | 'subheading'; text: string };
 export type ContentSection = { heading: string; paragraphs: string[]; bullets?: string[]; blocks?: ContentBlock[] };
@@ -1365,93 +1366,337 @@ const rawPages: SeoPage[] = [
     "twitterDescription": "Compare current Cappadocia airport transfer prices for shared shuttle, private Vito and Sprinter from Kayseri and Nevsehir. One-way and round-trip options.",
     "eyebrow": "Clear price matrix",
     "h1": "Cappadocia Airport Transfer Prices",
-    "lead": "Kayseri Airport (ASR) shared shuttle is {{PRICE:kayseri:shuttle}} per person one way; Nevsehir Airport (NAV) is {{PRICE:nevsehir:shuttle}} per person one way. Private prices are per vehicle and are managed separately for Kayseri and Nevsehir.",
+    "lead": pricePageLead(),
     "sections": [
       {
-        "heading": "Shared Shuttle Price",
-        "paragraphs": [
-          "Kayseri Airport (ASR) → supported Cappadocia hotels: **{{PRICE:kayseri:shuttle}} per person one way**. Nevsehir Airport (NAV) → supported hotels: **{{PRICE:nevsehir:shuttle}} per person one way**. Hotel-to-airport uses the same airport-specific one-way fare. Round trip is {{PRICE:kayseri:shuttle:roundTrip}} per person from Kayseri and {{PRICE:nevsehir:shuttle:roundTrip}} per person from Nevsehir. Full route details are on the [[shuttle page|cappadocia-shuttle-transfer]]."
+        "heading": "Current Airport Transfer Prices",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Our airport transfer prices depend on your selected airport, transfer service, passenger count and journey type."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Shared shuttle fares are charged per passenger, while private transfer fares are charged per vehicle within its stated passenger capacity."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Round-trip prices shown above apply when both journeys use the same airport. Hotel-to-airport transfers use the same airport-specific one-way fares as airport-to-hotel transfers."
+          }
         ]
       },
       {
-        "heading": "Kayseri Airport Private Prices",
-        "paragraphs": [
-          "Mercedes Vito, max 5 passengers: **{{PRICE:kayseri:vito}} per vehicle one way / {{PRICE:kayseri:vito:roundTrip}} per vehicle round trip**. Mercedes Sprinter, max 16 passengers: **{{PRICE:kayseri:sprinter}} per vehicle one way / {{PRICE:kayseri:sprinter:roundTrip}} per vehicle round trip**."
+        "heading": "Which Transfer Costs Less for Your Group?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Shared shuttle is generally the more economical option for solo travelers, couples and small groups. However, because private transfers are priced per vehicle, a larger group may pay less by booking a private Sprinter instead of purchasing individual shuttle seats."
+          },
+          {
+            "kind": "paragraph",
+            "text": "The following examples compare the total one-way transfer cost for the entire group."
+          },
+          {
+            "kind": "subheading",
+            "text": "Kayseri Airport (ASR)"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparison("kayseri")
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonExample("kayseri", 8)
+          },
+          {
+            "kind": "subheading",
+            "text": "Nevsehir Airport (NAV)"
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparison("nevsehir")
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageComparisonExample("nevsehir", 12)
+          },
+          {
+            "kind": "subheading",
+            "text": "Price Is Not the Only Difference"
+          },
+          {
+            "kind": "paragraph",
+            "text": "A shared shuttle may carry other confirmed passengers, include waiting for other arrivals and make stops at several hotels."
+          },
+          {
+            "kind": "paragraph",
+            "text": "A private Vito or Sprinter is reserved exclusively for your booking, offering a more direct journey without unrelated hotel stops."
+          },
+          {
+            "kind": "paragraph",
+            "text": "You can choose either service according to your budget and travel preferences. Larger groups are not required to select a private transfer."
+          },
+          {
+            "kind": "paragraph",
+            "text": "For more information, compare our [[shared shuttle and private transfer services|cappadocia-shared-shuttle-vs-private-transfer]]."
+          }
         ]
       },
       {
-        "heading": "Nevsehir Airport Private Prices",
-        "paragraphs": [
-          "Mercedes Vito, max 5 passengers: **{{PRICE:nevsehir:vito}} per vehicle one way / {{PRICE:nevsehir:vito:roundTrip}} per vehicle round trip**. Mercedes Sprinter, max 16 passengers: **{{PRICE:nevsehir:sprinter}} per vehicle one way / {{PRICE:nevsehir:sprinter:roundTrip}} per vehicle round trip**. See the [[private transfer page|private-airport-transfer-cappadocia]] for vehicle details and when private makes more sense than shuttle."
+        "heading": "One-Way, Round-Trip and Mixed-Airport Prices",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "One-Way Airport Transfers"
+          },
+          {
+            "kind": "paragraph",
+            "text": "One-way fares apply to transfers from Kayseri or Nevsehir Airport to your Cappadocia accommodation, as well as transfers from your accommodation to the selected airport."
+          },
+          {
+            "kind": "subheading",
+            "text": "Round Trips Through the Same Airport"
+          },
+          {
+            "kind": "paragraph",
+            "text": "When your arrival and departure use the same airport and the same transfer service, the round-trip price is exactly twice the applicable one-way fare."
+          },
+          {
+            "kind": "paragraph",
+            "text": "There is no separate round-trip discount."
+          },
+          {
+            "kind": "subheading",
+            "text": "Arriving and Departing Through Different Airports"
+          },
+          {
+            "kind": "paragraph",
+            "text": "You can arrive at Nevsehir Airport and depart from Kayseri Airport, or travel in the opposite direction."
+          },
+          {
+            "kind": "paragraph",
+            "text": "When two different airports are involved, each transfer journey is priced according to its own airport and selected service."
+          },
+          {
+            "kind": "paragraph",
+            "text": pricePageMixedVitoExample()
+          },
+          {
+            "kind": "paragraph",
+            "text": "The standard round-trip price displayed in the booking form applies to journeys using the same airport."
+          },
+          {
+            "kind": "paragraph",
+            "text": "For mixed-airport reservations, please send both flight numbers, travel dates and accommodation details through WhatsApp. Each journey must be checked and confirmed separately."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Learn more on our [[Cappadocia Airport Transfer|cappadocia-airport-transfer]] page."
+          }
         ]
       },
       {
-        "heading": "Per Person vs Per Vehicle",
-        "paragraphs": [
-          "The shuttle total increases with passenger count because it's priced per person. Private transfer is priced per vehicle rather than per passenger, as long as the group fits the selected vehicle — Vito up to 5, Sprinter up to 16 — which is why Sprinter can beat the shuttle for a larger group even though its single-vehicle price looks higher at first glance. One-way private prices also aren't one flat number: selecting NAV brings Vito to {{PRICE:nevsehir:vito}} and Sprinter to {{PRICE:nevsehir:sprinter}}, while ASR brings them to {{PRICE:kayseri:vito}} and {{PRICE:kayseri:sprinter}}, so check the total again after picking the airport."
+        "heading": "Where These Transfer Prices Apply",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Our standard airport transfer fares apply to supported accommodation locations in the following Cappadocia towns:"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Goreme"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Urgup"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Uchisar"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Avanos"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Ortahisar"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Cavusin"
+          },
+          {
+            "kind": "paragraph",
+            "text": "The published airport-based fares do not vary between these standard service towns."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Where vehicle access is suitable, pickup and drop-off take place at your hotel. If a narrow street or unsuitable entrance prevents direct vehicle access, a nearby practical meeting or drop-off point will be arranged."
+          },
+          {
+            "kind": "paragraph",
+            "text": "For Airbnb or private apartment accommodation, please use a suitable nearby hotel for pickup and drop-off, following the instructions in the booking form."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Requests outside the standard service area must be reviewed separately through WhatsApp."
+          }
         ]
       },
       {
-        "heading": "Example Totals by Group Size",
-        "paragraphs": [
-          "Using the Nevsehir shuttle as an example, two people on a one-way ride pay {{PRICE:nevsehir:shuttle:x2}} total, five people pay {{PRICE:nevsehir:shuttle:x5}}, and six people pay {{PRICE:nevsehir:shuttle:x6}}. Compare that with a Nevsehir Sprinter at {{PRICE:nevsehir:sprinter}} per vehicle. A Kayseri Vito is {{PRICE:kayseri:vito}}, but its maximum is 5 passengers, so it is not a six-person option. Group size and vehicle capacity have to be compared together, not by headline price alone."
+        "heading": "Payment, Cancellation and Flight Delays",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "subheading",
+            "text": "Payment Methods and Accepted Currencies"
+          },
+          {
+            "kind": "paragraph",
+            "text": "All prices are displayed in euros. Payment is made only in cash to the driver."
+          },
+          {
+            "kind": "paragraph",
+            "text": "We accept the following currencies:"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Euros (EUR)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• US dollars (USD)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Turkish lira (TRY)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• British pounds (GBP)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Payments in currencies other than EUR use the applicable exchange rate at the time of payment."
+          },
+          {
+            "kind": "paragraph",
+            "text": "No advance payment or deposit is required. Credit cards, debit cards and online payments are not accepted."
+          },
+          {
+            "kind": "subheading",
+            "text": "Free Cancellation"
+          },
+          {
+            "kind": "paragraph",
+            "text": "You can cancel your airport transfer free of charge. Please inform us at least 24 hours in advance whenever possible."
+          },
+          {
+            "kind": "paragraph",
+            "text": "As no prepayment is required, there is no prepaid amount to refund."
+          },
+          {
+            "kind": "subheading",
+            "text": "Flight Delays and Changes"
+          },
+          {
+            "kind": "paragraph",
+            "text": "We monitor your confirmed arrival flight. If the same flight is delayed, your airport pickup is adjusted to its updated arrival time without an additional waiting charge."
+          },
+          {
+            "kind": "paragraph",
+            "text": "If your flight number changes, you are moved to another flight or your original flight is cancelled, please send the updated flight information through WhatsApp so availability can be checked again."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Hotel pickup times for departure transfers are arranged according to your flight details and the transfer schedule. Your pickup time will be communicated before your departure."
+          }
         ]
       },
       {
-        "heading": "Payment, Currency and Booking Details",
-        "paragraphs": [
-          "Prices are published in EUR and payment is made in cash to the driver; TRY, USD, EUR or GBP cash is also possible using the current exchange rate at the time of payment. Round trip is simply two one-way journeys at the published rate — no separate package price. The booking still needs flight number, hotel, passenger names, and is confirmed once these reservation details are checked on WhatsApp — this matters especially for unusual hotel access, mixed-airport itineraries, or requests outside the standard shared-shuttle coverage."
+        "heading": "Booking Your Airport Transfer",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Select your airport, journey type, preferred transfer service and passenger count in the booking form to review the applicable total fare."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Please have the following information ready:"
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Full names of all passengers."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Transfer date and flight number."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• Full name of your hotel or accommodation."
+          },
+          {
+            "kind": "paragraph",
+            "text": "• An active WhatsApp number."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Submitting the booking form creates a reservation request, not an automatic booking confirmation."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Your reservation is confirmed only after our team checks your travel details and you receive the confirmation message through WhatsApp."
+          },
+          {
+            "kind": "paragraph",
+            "text": "For airport arrivals, collect your luggage and proceed to the terminal exit, where a driver or representative will meet you with a sign displaying the passenger name from your reservation."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Read more about our [[Cappadocia Shared Shuttle|cappadocia-shuttle-transfer]] and [[Private Airport Transfer|private-airport-transfer-cappadocia]] services."
+          }
         ]
       }
     ],
     "faq": [
       {
+        "q": "Is the private transfer price for the whole vehicle?",
+        "a": "Yes. Private Vito and Sprinter prices are for the entire vehicle, provided that your group fits within its stated passenger capacity. Shared shuttle fares are charged per passenger."
+      },
+      {
+        "q": "Can I book a Vito for six passengers?",
+        "a": "No. A Mercedes Vito accommodates up to five passengers. Groups of six or more can choose a private Sprinter, which accommodates up to sixteen passengers, or continue with the shared shuttle option."
+      },
+      {
+        "q": "Can I still choose a shared shuttle for a large group?",
+        "a": "Yes. Shared shuttle reservations can be requested for groups of up to sixteen passengers. A private vehicle may offer a lower total price for larger groups, but the service choice remains yours."
+      },
+      {
+        "q": "Are airport transfers available for late-night arrivals and early-morning departures?",
+        "a": "Our airport transfer services operate throughout the year. Arrangements are planned according to your flight details, with availability confirmed for your specific arrival or departure. You can request either shared shuttle or private transfer."
+      },
+      {
+        "q": "Will I pay extra if my arrival flight is delayed?",
+        "a": "There is no additional waiting charge when your originally confirmed arrival flight is delayed. If you are transferred to another flight or your flight number changes, send the new details through WhatsApp so availability can be checked again."
+      },
+      {
+        "q": "Which date should I enter if my arrival flight lands after midnight?",
+        "a": "Enter the local arrival date shown on your flight ticket. If you depart on Monday evening but land after midnight on Tuesday, enter Tuesday as your arrival date."
+      },
+      {
+        "q": "Can I arrive at Nevsehir Airport and return from Kayseri Airport?",
+        "a": "Yes. Each transfer is priced according to its own airport and selected service. Please send both flight details through WhatsApp so availability and the combined fare can be confirmed."
+      },
+      {
         "q": "Can I cancel my transfer?",
-        "a": "Cancellation is free. Please let us know at least 24 hours in advance if possible. There is no prepayment, so no refund is needed."
-      },
-      {
-        "q": "How much is Cappadocia airport shuttle?",
-        "a": "Kayseri Airport is {{PRICE:kayseri:shuttle}} per person one way; Nevsehir Airport is {{PRICE:nevsehir:shuttle}} per person one way."
-      },
-      {
-        "q": "How much is shuttle round trip?",
-        "a": "Kayseri round trip is {{PRICE:kayseri:shuttle:roundTrip}} per person; Nevsehir round trip is {{PRICE:nevsehir:shuttle:roundTrip}} per person."
-      },
-      {
-        "q": "How much is Kayseri Airport Vito?",
-        "a": "{{PRICE:kayseri:vito}} per vehicle one way; {{PRICE:kayseri:vito:roundTrip}} per vehicle round trip."
-      },
-      {
-        "q": "How much is Kayseri Airport Sprinter?",
-        "a": "{{PRICE:kayseri:sprinter}} per vehicle one way; {{PRICE:kayseri:sprinter:roundTrip}} per vehicle round trip."
-      },
-      {
-        "q": "How much is Nevsehir Airport Vito?",
-        "a": "{{PRICE:nevsehir:vito}} per vehicle one way; {{PRICE:nevsehir:vito:roundTrip}} per vehicle round trip."
-      },
-      {
-        "q": "How much is Nevsehir Airport Sprinter?",
-        "a": "{{PRICE:nevsehir:sprinter}} per vehicle one way; {{PRICE:nevsehir:sprinter:roundTrip}} per vehicle round trip."
-      },
-      {
-        "q": "Are private prices per person?",
-        "a": "No, they are per vehicle within the stated capacity."
-      },
-      {
-        "q": "Does the price change between Goreme and Urgup?",
-        "a": "The published airport-based private price is the same for the supported central service towns."
-      },
-      {
-        "q": "Can I pay TRY, USD, EUR or GBP?",
-        "a": "Cash payment can be arranged in TRY, USD, EUR or GBP using the current exchange rate at the time of payment."
-      },
-      {
-        "q": "Does round trip get a discount?",
-        "a": "No separate round-trip discount is stated; round trip is exactly double the one-way price."
-      },
-      {
-        "q": "When is the booking confirmed?",
-        "a": "After the reservation details are confirmed on WhatsApp."
+        "a": "Yes. Cancellation is free. Please let us know at least 24 hours in advance whenever possible. No prepayment is required, so no prepaid amount needs to be refunded."
       }
     ],
     "related": [
