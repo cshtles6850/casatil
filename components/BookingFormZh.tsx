@@ -62,12 +62,16 @@ export function BookingFormZh({
   initialDirection = 'airport-hotel',
   initialTown = '',
   initialTransferType = 'shuttle',
+  homeHeading,
+  homeIntro,
 }: {
   compact?: boolean;
   initialAirport?: Airport;
   initialDirection?: Direction;
   initialTown?: string;
   initialTransferType?: TransferType;
+  homeHeading?: string;
+  homeIntro?: string[];
 }) {
   const { transferType, setTransferType, vehicle, setVehicle, passengers, setPassengers, autoSelectedSprinter } = useBookingSelection(initialTransferType);
   const [journey, setJourney] = useState<Journey>('one-way');
@@ -273,7 +277,7 @@ export function BookingFormZh({
       keepalive: true,
     }).then(async (response) => {
       const result = await response.json().catch(() => null) as { email?: string } | null;
-      if (result?.email === 'sent') setStatus(whatsapp.trim() ? 'WhatsApp 消息已准备好，同时预订副本已发送到我们的邮箱。请在 WhatsApp 中发送消息完成申请。' : '您的预订申请已成功发送。我们将通过您提供的电子邮箱与您联系。');
+      if (result?.email === 'sent') setStatus(whatsapp.trim() ? 'WhatsApp 消息已准备好，同时预订副本已发送到我们的邮箱。请在 WhatsApp 中发送消息完成申请。' : '您的预订申请已成功发送。');
       if (!response.ok || result?.email === 'send-failed') setStatus(whatsapp.trim() ? 'WhatsApp 预订信息已准备好。邮箱副本暂未确认，请务必在 WhatsApp 中发送消息。' : '无法通过电子邮箱发送预订申请。请填写 WhatsApp 号码或稍后重试。');
     }).catch(() => setStatus('WhatsApp 预订信息已准备好，请在 WhatsApp 中发送消息完成申请。')).finally(() => {
       submittingRef.current = false;
@@ -286,8 +290,8 @@ export function BookingFormZh({
     <div id="booking-form" className={`booking-card${compact ? ' booking-card-compact' : ''}`}>
       <div className="section-head booking-head">
         <div className="kicker">预订机场接送</div>
-        <h2>选择单程或往返</h2>
-        <p>选择机场与服务，填写航班、乘客和酒店信息，确认总价后继续到 WhatsApp。</p>
+        <h2>{homeHeading ?? '选择单程或往返'}</h2>
+        {homeIntro ? homeIntro.map((line,i)=><p key={i} style={{marginBottom:i<homeIntro.length-1?8:0}}>{line}</p>) : <p>选择机场与服务，填写航班、乘客和酒店信息，确认总价后继续到 WhatsApp。</p>}
       </div>
 
       <form ref={formRef} onSubmit={submit}>
@@ -447,7 +451,7 @@ export function BookingFormZh({
             ))}
           </div>
 
-          <div className="field full"><label htmlFor={`zh-notes-${compact ? 'compact' : 'full'}`}>备注（可选）</label><textarea id={`zh-notes-${compact ? 'compact' : 'full'}`} name="notes" rows={compact ? 2 : 3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="行李、儿童座椅、酒店周边道路或其他需要说明的信息" /></div>
+          <div className="field full"><label htmlFor={`zh-notes-${compact ? 'compact' : 'full'}`}>备注（可选）</label><textarea id={`zh-notes-${compact ? 'compact' : 'full'}`} name="notes" rows={compact ? 2 : 3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="行李、酒店周边道路或其他需要说明的信息" /></div>
 
           <div className="field full booking-summary">
             <div className="booking-summary-head"><strong>预订摘要</strong><strong className="summary-total">€{total}</strong></div>
@@ -471,7 +475,7 @@ export function BookingFormZh({
 
           <div className="field full">
             <button className="btn btn-whatsapp booking-submit" type="submit" disabled={returnOrderInvalid || isSubmitting} aria-disabled={returnOrderInvalid || isSubmitting} aria-busy={isSubmitting}>{whatsapp.trim() && <WhatsAppIcon size={20} />} {whatsapp.trim() ? '提交并继续到 WhatsApp' : '提交预订申请'}</button>
-            <div className="form-note">只有在我们通过 WhatsApp 或电子邮箱确认后，预订才算完成。拼车覆盖格雷梅、于尔居普、乌奇希萨尔、阿瓦诺斯、恰武辛和奥塔西萨。</div>
+            <div className="form-note">提交预订表单仅代表提交预订申请。收到我们通过 WhatsApp 发送的确认消息后，预订才正式确认。拼车覆盖格雷梅、于尔居普、乌奇希萨尔、阿瓦诺斯、恰武辛和奥塔西萨。</div>
             {status && <div className="form-status" aria-live="polite">{status}</div>}
           </div>
           </>}

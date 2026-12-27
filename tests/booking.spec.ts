@@ -4,6 +4,14 @@ const locales = [
   ['en', ''], ['zh-CN', '/zh-cn'], ['es', '/es'],
   ['pt-BR', '/pt-br'], ['ko', '/ko'], ['ja', '/ja'],
 ] as const;
+const approvedFormCopy = {
+  en: ['Luggage, access note or anything we should know','Submitting the booking form only creates a booking request. Your reservation is confirmed when you receive our confirmation message on WhatsApp.'],
+  'zh-CN': ['行李、酒店周边道路或其他需要说明的信息','提交预订表单仅代表提交预订申请。收到我们通过 WhatsApp 发送的确认消息后，预订才正式确认。'],
+  es: ['Equipaje, nota de acceso o cualquier información que debamos saber','El envío del formulario solo genera una solicitud de reserva. Tu reserva se confirma cuando recibes nuestro mensaje de confirmación por WhatsApp.'],
+  'pt-BR': ['Bagagem, observação de acesso ou qualquer informação importante','O envio do formulário é apenas uma solicitação de reserva. Sua reserva só é confirmada quando você recebe nossa mensagem de confirmação pelo WhatsApp.'],
+  ko: ['수하물, 숙소 진입 관련 정보 등 알려주실 사항','예약 양식을 제출하면 예약 요청만 접수됩니다. WhatsApp으로 예약 확정 메시지를 받으셔야 예약이 확정됩니다.'],
+  ja: ['荷物、宿への車両アクセスなど、事前に知らせたいこと','予約フォームの送信は予約のリクエストです。当社からの予約確定メッセージがWhatsAppで届いた時点で、ご予約が確定します。'],
+} as const;
 const origin = 'http://127.0.0.1:3137';
 const names = ['Alice Example', 'Bob Example', 'Carol Example', 'David Example',
   'Eve Example', 'Frank Example', 'Grace Example', 'Helen Example'];
@@ -158,6 +166,8 @@ for (const [locale, prefix] of locales) {
       await f.flight.fill('TK2010');
       await f.phone.fill('+12025550123');
       await f.email.fill('booking-test@example.invalid');
+      await expect(f.notes).toHaveAttribute('placeholder',approvedFormCopy[locale][0]);
+      await expect(f.form.locator('.form-note').filter({hasText:approvedFormCopy[locale][1]})).toHaveCount(1);
       await f.notes.fill('Automated test only');
       for (let i = 0; i < names.length; i++) await f.name.nth(i).fill(names[i]);
       await check(f.service('private'));
@@ -202,6 +212,15 @@ for (const [locale, prefix] of locales) {
       expect(message).toContain('Example Test Hotel');
       expect(message).toContain('TK2010');
       expect(message).toContain('+12025550123');
+      const requestStatus = {
+        en: 'Please send the WhatsApp message to complete the request.',
+        'zh-CN': '请在 WhatsApp 中发送消息完成申请。',
+        es: 'Envía el mensaje de WhatsApp para completar la solicitud.',
+        'pt-BR': 'Envie a mensagem no WhatsApp para concluir',
+        ko: 'WhatsApp 메시지를 보내',
+        ja: 'WhatsAppメッセージを送って',
+      } as const;
+      await expect(f.form.locator('.form-status')).toContainText(requestStatus[locale]);
     });
 
     for (const width of [360, 390, 414, 1280]) {

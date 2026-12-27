@@ -88,7 +88,7 @@ const contactCopy: Record<NewLocale, {
     fallback: 'El número de contacto es obligatorio. Si no usa WhatsApp, deje también su correo electrónico.',
     contactRequired: 'Introduce un número de contacto. Si no usas WhatsApp, añade también tu correo electrónico.',
     sendingEmail: 'Estamos enviando tu solicitud de reserva por correo electrónico.',
-    emailSuccess: 'Tu solicitud de reserva se ha enviado correctamente. Te contactaremos por el correo electrónico indicado.',
+    emailSuccess: 'Tu solicitud de reserva se ha enviado correctamente.',
     emailFail: 'No pudimos enviar tu solicitud por correo electrónico. Añade un número de WhatsApp o inténtalo de nuevo.',
     genericEmailFail: 'No pudimos enviar tu solicitud por correo electrónico. Inténtalo de nuevo.',
     submitEmailOnly: 'Enviar solicitud de reserva',
@@ -106,7 +106,7 @@ const contactCopy: Record<NewLocale, {
     fallback: 'O número de contato é obrigatório. Se você não usa WhatsApp, informe também seu e-mail.',
     contactRequired: 'Informe um número de contato. Se não usa WhatsApp, informe também seu e-mail.',
     sendingEmail: 'Sua solicitação de reserva está sendo enviada por e-mail.',
-    emailSuccess: 'Sua solicitação de reserva foi enviada com sucesso. Entraremos em contato pelo e-mail informado.',
+    emailSuccess: 'Sua solicitação de reserva foi enviada com sucesso.',
     emailFail: 'Não foi possível enviar sua solicitação por e-mail. Informe um número de WhatsApp ou tente novamente.',
     genericEmailFail: 'Não foi possível enviar sua solicitação por e-mail. Tente novamente.',
     submitEmailOnly: 'Enviar solicitação de reserva',
@@ -124,7 +124,7 @@ const contactCopy: Record<NewLocale, {
     fallback: '연락처 전화번호는 필수입니다. WhatsApp을 사용하지 않으시면 이메일 주소도 남겨 주세요.',
     contactRequired: '연락처 전화번호를 입력해 주세요. WhatsApp을 사용하지 않으시면 이메일 주소도 입력해 주세요.',
     sendingEmail: '예약 요청을 이메일로 전송하고 있습니다.',
-    emailSuccess: '예약 요청이 성공적으로 전송되었습니다. 입력하신 이메일로 연락드리겠습니다.',
+    emailSuccess: '예약 요청이 성공적으로 전송되었습니다.',
     emailFail: '이메일로 예약 요청을 보내지 못했습니다. WhatsApp 번호를 입력하거나 다시 시도해 주세요.',
     genericEmailFail: '이메일로 예약 요청을 보내지 못했습니다. 다시 시도해 주세요.',
     submitEmailOnly: '예약 요청 보내기',
@@ -142,7 +142,7 @@ const contactCopy: Record<NewLocale, {
     fallback: '連絡先電話番号は必須です。WhatsAppをお使いでない場合は、メールアドレスもご入力ください。',
     contactRequired: '連絡先電話番号を入力してください。WhatsAppをお使いでない場合は、メールアドレスも入力してください。',
     sendingEmail: '予約リクエストをメールで送信しています。',
-    emailSuccess: '予約リクエストを送信しました。ご入力のメールアドレスへご連絡します。',
+    emailSuccess: '予約リクエストを送信しました。',
     emailFail: 'メールで予約リクエストを送信できませんでした。WhatsApp番号を入力するか、もう一度お試しください。',
     genericEmailFail: 'メールで予約リクエストを送信できませんでした。もう一度お試しください。',
     submitEmailOnly: '予約リクエストを送信',
@@ -191,7 +191,7 @@ function initialTownKey(value: string): Town | '' {
 }
 
 
-export function LocalizedBookingForm({ locale, compact=false, initialAirport='kayseri', initialDirection='airport-hotel', initialTown='', initialTransferType='shuttle' }: { locale:NewLocale; compact?:boolean; initialAirport?:Airport; initialDirection?:Direction; initialTown?:string; initialTransferType?:TransferType }) {
+export function LocalizedBookingForm({ locale, compact=false, initialAirport='kayseri', initialDirection='airport-hotel', initialTown='', initialTransferType='shuttle', homeHeading, homeIntro }: { locale:NewLocale; compact?:boolean; initialAirport?:Airport; initialDirection?:Direction; initialTown?:string; initialTransferType?:TransferType; homeHeading?:string; homeIntro?:string[] }) {
   const t=localeUi[locale].form; const airbnb=airbnbCopy[locale]; const prefix=localePrefix[locale]; const townLabels=localeTownNames[locale] as Record<Town,string>;
   const {transferType,setTransferType,vehicle,setVehicle,passengers,setPassengers,autoSelectedSprinter}=useBookingSelection(initialTransferType); const [journey,setJourney]=useState<Journey>('one-way'); const [direction,setDirection]=useState<Direction>(initialDirection); const [airport,setAirport]=useState<Airport>(initialAirport);
   const [people,setPeople]=useState<Passenger[]>([{fullName:''}]); const [destination,setDestination]=useState<Town|''>(()=>initialTownKey(initialTown)); const [hotel,setHotel]=useState('');
@@ -228,7 +228,7 @@ export function LocalizedBookingForm({ locale, compact=false, initialAirport='ka
     if(whatsapp.trim()){window.open(`https://wa.me/${SITE.whatsappDigits}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank','noopener,noreferrer');setStatus(t.requestReady);}else{setStatus(contact.sendingEmail);}
     void fetch('/api/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(details),keepalive:true}).then(async r=>{const result=await r.json().catch(()=>null) as {email?:string}|null;if(result?.email==='sent')setStatus(t.requestEmail); if(!r.ok||result?.email==='send-failed')setStatus(t.requestEmailFail)}).catch(()=>setStatus(t.requestReady)).finally(()=>{submittingRef.current=false;phoneCountryConfirmedRef.current=false;setIsSubmitting(false)});
   }
-  return <div id="booking-form" className={`booking-card${compact?' booking-card-compact':''}`}><div className="section-head booking-head"><div className="kicker">{t.kicker}</div><h2>{t.heading}</h2><p>{t.intro}</p></div>
+  return <div id="booking-form" className={`booking-card${compact?' booking-card-compact':''}`}><div className="section-head booking-head"><div className="kicker">{t.kicker}</div><h2>{homeHeading ?? t.heading}</h2>{homeIntro ? homeIntro.map((line,i)=><p key={i} style={{marginBottom:i<homeIntro.length-1?8:0}}>{line}</p>) : <p>{t.intro}</p>}</div>
     <form ref={formRef} onSubmit={submit}><input className="hp-field" tabIndex={-1} autoComplete="off" name="companyWebsite" aria-hidden="true"/><div className="form-grid">
       <div className="field full"><label>{t.transferService}</label><div className="radio-row"><label className="radio-card"><input type="radio" name="serviceType" value="shuttle" checked={transferType==='shuttle'} onChange={()=>setTransferType('shuttle')}/>{shuttlePriceLabel}</label><label className="radio-card"><input type="radio" name="serviceType" value="private" checked={transferType==='private'} onChange={()=>setTransferType('private')}/>{t.privateOption}</label></div></div>
       <div className="field full"><label>{t.journey}</label><div className="radio-row"><label className="radio-card"><input type="radio" name="journey" checked={journey==='one-way'} onChange={()=>setJourney('one-way')}/>{t.oneWay}</label><label className="radio-card"><input type="radio" name="journey" checked={journey==='round-trip'} onChange={()=>setJourney('round-trip')}/>{t.roundTrip}</label></div></div>

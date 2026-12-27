@@ -48,12 +48,16 @@ export function BookingForm({
   initialDirection = 'airport-hotel',
   initialTown = '',
   initialTransferType = 'shuttle',
+  homeHeading,
+  homeIntro,
 }: {
   compact?: boolean;
   initialAirport?: Airport;
   initialDirection?: Direction;
   initialTown?: string;
   initialTransferType?: TransferType;
+  homeHeading?: string;
+  homeIntro?: string[];
 }) {
   const { transferType, setTransferType, vehicle, setVehicle, passengers, setPassengers, autoSelectedSprinter } = useBookingSelection(initialTransferType);
   const [journey, setJourney] = useState<Journey>('one-way');
@@ -253,7 +257,7 @@ export function BookingForm({
       keepalive: true,
     }).then(async (response) => {
       const result = await response.json().catch(() => null) as { email?: string } | null;
-      if (result?.email === 'sent') setStatus(whatsapp.trim() ? 'Your WhatsApp request is ready and a booking copy was sent to our inbox. Please send the WhatsApp message to complete the request.' : 'Your booking request was sent successfully. We will contact you using the email address you provided.');
+      if (result?.email === 'sent') setStatus(whatsapp.trim() ? 'Your WhatsApp request is ready and a booking copy was sent to our inbox. Please send the WhatsApp message to complete the request.' : 'Your booking request was sent successfully.');
       if (!response.ok || result?.email === 'send-failed') setStatus(whatsapp.trim() ? 'Your WhatsApp request is ready. The email copy could not be confirmed, so please complete the request in WhatsApp.' : 'We could not send your booking request by email. Please add a WhatsApp number or try again.');
     }).catch(() => {
       setStatus('Your WhatsApp request is ready. Please complete the request in WhatsApp.');
@@ -268,8 +272,8 @@ export function BookingForm({
     <div id="booking-form" className={`booking-card${compact ? ' booking-card-compact' : ''}`}>
       <div className="section-head booking-head">
         <div className="kicker">BOOK YOUR TRANSFER</div>
-        <h2>One way or round trip</h2>
-        <p>Choose the airport and service, enter flight and passenger details, then review the total before continuing to WhatsApp.</p>
+        <h2>{homeHeading ?? 'One way or round trip'}</h2>
+        {homeIntro ? homeIntro.map((line,i)=><p key={i} style={{marginBottom:i<homeIntro.length-1?8:0}}>{line}</p>) : <p>Choose the airport and service, enter flight and passenger details, then review the total before continuing to WhatsApp.</p>}
       </div>
 
       <form ref={formRef} onSubmit={submit}>
@@ -448,7 +452,7 @@ export function BookingForm({
 
           <div className="field full">
             <label htmlFor={`notes-${compact ? 'compact' : 'full'}`}>Notes (optional)</label>
-            <textarea id={`notes-${compact ? 'compact' : 'full'}`} name="notes" rows={compact ? 2 : 3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Luggage, child seat request, access note or anything we should know" />
+            <textarea id={`notes-${compact ? 'compact' : 'full'}`} name="notes" rows={compact ? 2 : 3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Luggage, access note or anything we should know" />
           </div>
 
           <div className="field full booking-summary">
@@ -473,7 +477,7 @@ export function BookingForm({
 
           <div className="field full">
             <button className="btn btn-whatsapp booking-submit" type="submit" disabled={returnOrderInvalid || isSubmitting} aria-disabled={returnOrderInvalid || isSubmitting} aria-busy={isSubmitting}>{whatsapp.trim() && <WhatsAppIcon size={20} />} {whatsapp.trim() ? 'Submit & Continue on WhatsApp' : 'Submit booking request'}</button>
-            <div className="form-note">Your booking is confirmed only after confirmation from us by WhatsApp or email. Shared shuttle coverage includes Goreme, Urgup, Uchisar, Avanos, Cavusin and Ortahisar.</div>
+            <div className="form-note">Submitting the booking form only creates a booking request. Your reservation is confirmed when you receive our confirmation message on WhatsApp. Shared shuttle coverage includes Goreme, Urgup, Uchisar, Avanos, Cavusin and Ortahisar.</div>
             {status && <div className="form-status" aria-live="polite">{status}</div>}
           </div>
           </>}
