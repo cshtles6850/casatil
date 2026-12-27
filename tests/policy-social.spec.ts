@@ -47,7 +47,7 @@ for (const [locale, prefix] of locales) {
     const json = await schema(page);
     expect(json.find(x => x['@type'] === 'Service')?.provider.sameAs).toEqual(SITE.social);
     await matchingFaq(page, /24|GBP|WhatsApp/);
-    expect(json.find(x => x['@type'] === 'FAQPage').mainEntity.length).toBe(11);
+    expect(json.find(x => x['@type'] === 'FAQPage').mainEntity.length).toBe(6);
     await page.goto(prefix + '/contact-us');
     await social(page, true);
     await page.setViewportSize({ width: 1280, height: 900 });
